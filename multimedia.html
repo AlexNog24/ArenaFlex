@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multimédia & Mapa | ArenaFlex</title>
+    
+    <!-- REQUISITO PDF: Favicon (Ícone da aba do navegador em SVG inline) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f171e'/%3E%3Cpath d='M16 18h10v8H16v-8zm0 20h10v8H16v-8zm22-10h12v8H38v-8z' fill='%232ecc71'/%3E%3Cpath d='M26 22h6v10h6M26 42h6V32' stroke='%232ecc71' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+
+    <!-- Fonte tipográfica desportiva e moderna (Inter & Chakra Petch) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+
+    <!-- ======================================================================
+         CABEÇALHO E MENU DE NAVEGAÇÃO RESPONSIVO
+         ====================================================================== -->
+    <header class="site-header">
+        <div class="container navbar">
+            <a href="index.html" class="brand-logo">
+                <svg width="32" height="32" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                    <rect width="64" height="64" rx="14" fill="#18222d" stroke="#2ecc71" stroke-width="3"/>
+                    <path d="M14 18h12v8H14v-8zm0 20h12v8H14v-8zm24-10h12v8H38v-8z" fill="#2ecc71"/>
+                    <path d="M26 22h6v10h6M26 42h6V32" stroke="#2ecc71" stroke-width="4" stroke-linecap="round"/>
+                </svg>
+                <span class="brand-font">Arena<span class="highlight">Flex</span></span>
+            </a>
+
+            <!-- Botão Hamburger para Mobile (Controlado por Media Query + JS) -->
+            <button class="hamburger-btn" id="hamburgerBtn" aria-label="Abrir Menu de Navegação" onclick="toggleMobileMenu()">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+
+            <!-- Lista de Navegação (5 páginas estruturadas conforme o enunciado) -->
+            <ul class="nav-menu" id="navMenu">
+                <li><a class="nav-link" href="index.html">1. Início</a></li>
+                <li><a class="nav-link" href="torneios.html">2. Criar Torneio / Sorteio</a></li>
+                <li><a class="nav-link" href="equipas.html">3. Equipas & Simulador</a></li>
+                <li><a class="nav-link active" href="multimedia.html">4. Multimédia & Mapa</a></li>
+                <li><a class="nav-link" href="contactos.html">5. Contactos</a></li>
+                <li><a class="nav-link nav-cta" href="torneios.html">+ Novo Campeonato</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- ======================================================================
+         PÁGINA 4: MULTIMÉDIA, MARCADOR RÁPIDO E MAPA IFRAME (multimedia.html)
+         Cumpre os requisitos: Imagens, Contador/Marcador ao vivo e <iframe> com Mapa
+         ====================================================================== -->
+    <main id="page-multimedia" class="page-section active-page">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Multimédia, Marcador de Jogo & Recinto Desportivo</h2>
+                    <p class="section-subtitle">Galeria de ambientes competitivos, contador de partida ao vivo e localização oficial em Santarém.</p>
+                </div>
+            </div>
+
+            <div class="media-grid">
+                <!-- Contador / Marcador Rápido de Bancada (Exemplo JS: Contador) -->
+                <div class="config-panel">
+                    <div class="config-panel-header">
+                        <h3>⏱️ Marcador Rápido de Bancada (Contador JS)</h3>
+                    </div>
+                    <div class="config-panel-body" style="text-align:center;">
+                        <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:1.25rem;">
+                            Use este contador rápido durante uma partida casual para controlar o marcador no ecrã ou telemóvel:
+                        </p>
+                        <div style="display:grid; grid-template-columns: 1fr auto 1fr; align-items:center; gap:1rem; background:var(--bg-input); padding:1.5rem; border-radius:var(--radius-md); border:1px solid var(--border-color);">
+                            <div>
+                                <h4 style="color:var(--accent-green); margin-bottom:0.5rem;">Equipa Casa</h4>
+                                <div id="liveCounterHome" style="font-size:3rem; font-weight:700; font-family:'Chakra Petch',sans-serif;">0</div>
+                                <div class="btn-group" style="justify-content:center; margin-top:0.5rem;">
+                                    <button type="button" class="btn btn-secondary btn-sm" onclick="updateQuickScore('home', -1)">-1</button>
+                                    <button type="button" class="btn btn-primary btn-sm" onclick="updateQuickScore('home', 1)">+1</button>
+                                </div>
+                            </div>
+                            <div style="font-size:1.5rem; font-weight:700; color:var(--text-muted);">VS</div>
+                            <div>
+                                <h4 style="color:var(--accent-blue); margin-bottom:0.5rem;">Equipa Fora</h4>
+                                <div id="liveCounterAway" style="font-size:3rem; font-weight:700; font-family:'Chakra Petch',sans-serif;">0</div>
+                                <div class="btn-group" style="justify-content:center; margin-top:0.5rem;">
+                                    <button type="button" class="btn btn-secondary btn-sm" onclick="updateQuickScore('away', -1)">-1</button>
+                                    <button type="button" class="btn btn-primary btn-sm" onclick="updateQuickScore('away', 1)">+1</button>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-secondary btn-sm" style="margin-top:1rem;" onclick="updateQuickScore('reset', 0)">
+                            🔄 Reiniciar Marcador (0 - 0)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- REQUISITO PDF: Pelo menos um iframe, por exemplo, com um Mapa -->
+                <div class="config-panel">
+                    <div class="config-panel-header">
+                        <h3>📍 Localização do Complexo & Sede (Santarém)</h3>
+                    </div>
+                    <div class="config-panel-body">
+                        <div class="map-iframe-wrapper">
+                            <iframe 
+                                title="Mapa do Recinto Desportivo em Santarém"
+                                src="https://www.openstreetmap.org/export/embed.html?bbox=-8.7050%2C39.2250%2C-8.6650%2C39.2480&amp;layer=mapnik&amp;marker=39.2369%2C-8.6850" 
+                                loading="lazy"
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Galeria de Imagens com Fallback Seguro -->
+            <h3 style="font-size:1.35rem; margin: 2.5rem 0 1rem;">Brevemente...</h3>
+            <div class="cards-grid-3">
+                <div class="preset-card" style="padding:0; overflow:hidden;">
+                    <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=700&q=80" 
+                         alt="Futebol e Futsal" 
+                         style="height:190px; width:100%; object-fit:cover;"
+                         onerror="this.src='https://placehold.co/600x400/19232d/2ecc71?text=Futebol+%26+Futsal'">
+                    <div style="padding:1.25rem;">
+                        <h4>Futebol, Futsal & Futebol 7</h4>
+                        <p style="font-size:0.86rem; color:var(--text-muted); margin-top:0.35rem;">Suporte completo para fase de grupos, taças a eliminar ou ligas anuais.</p>
+                    </div>
+                </div>
+
+                <div class="preset-card" style="padding:0; overflow:hidden;">
+                    <img src="https://images.unsplash.com/photo-1554068865-24cecd4e34b8?auto=format&fit=crop&w=700&q=80" 
+                         alt="Desportos de Raquete e Sets" 
+                         style="height:190px; width:100%; object-fit:cover;"
+                         onerror="this.src='https://placehold.co/600x400/19232d/3b82f6?text=Padel+%26+Tenis'">
+                    <div style="padding:1.25rem;">
+                        <h4>Padel, Ténis & Ténis de Mesa</h4>
+                        <p style="font-size:0.86rem; color:var(--text-muted); margin-top:0.35rem;">Configure o marcador por Sets (Melhor de 3 ou 5) para duplas ou individuais.</p>
+                    </div>
+                </div>
+
+                <div class="preset-card" style="padding:0; overflow:hidden;">
+                    <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=700&q=80" 
+                         alt="Esports e Torneios Casuais" 
+                         style="height:190px; width:100%; object-fit:cover;"
+                         onerror="this.src='https://placehold.co/600x400/19232d/14b8a6?text=Esports+%26+Gaming'">
+                    <div style="padding:1.25rem;">
+                        <h4>Esports, Gaming & Jogos de Salão</h4>
+                        <p style="font-size:0.86rem; color:var(--text-muted); margin-top:0.35rem;">Ideal para lan-parties, torneios de FC/FIFA, CS2, Bilhar ou Dardos.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Notificação Toast Flutuante (Substitui qualquer uso de alert()) -->
+    <div id="toastNotification" class="toast-notification" role="status" aria-live="polite">
+        <span id="toastIcon" style="font-size:1.25rem;">✅</span>
+        <span id="toastMessage">Operação realizada com sucesso!</span>
+    </div>
+
+    <!-- Rodapé do Website -->
+    <footer class="site-footer">
+        <div class="container" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+            <div>
+                <strong class="brand-font" style="color:var(--text-main); font-size:1.05rem;">Arena<span style="color:var(--accent-green);">Flex</span></strong>
+                <span> — Programação Web TeSP 2026/2027 • ISLA Santarém</span>
+            </div>
+            <div style="display:flex; gap:1.25rem;">
+                <a href="index.html">Início</a>
+                <a href="torneios.html">Criar Torneio</a>
+                <a href="equipas.html">Equipas</a>
+                <a href="multimedia.html">Multimédia</a>
+                <a href="contactos.html">Contactos</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

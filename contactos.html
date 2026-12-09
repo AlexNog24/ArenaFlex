@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contactos | ArenaFlex</title>
+    
+    <!-- REQUISITO PDF: Favicon (Ícone da aba do navegador em SVG inline) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f171e'/%3E%3Cpath d='M16 18h10v8H16v-8zm0 20h10v8H16v-8zm22-10h12v8H38v-8z' fill='%232ecc71'/%3E%3Cpath d='M26 22h6v10h6M26 42h6V32' stroke='%232ecc71' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+
+    <!-- Fonte tipográfica desportiva e moderna (Inter & Chakra Petch) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+
+    <!-- ======================================================================
+         CABEÇALHO E MENU DE NAVEGAÇÃO RESPONSIVO
+         ====================================================================== -->
+    <header class="site-header">
+        <div class="container navbar">
+            <a href="index.html" class="brand-logo">
+                <svg width="32" height="32" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                    <rect width="64" height="64" rx="14" fill="#18222d" stroke="#2ecc71" stroke-width="3"/>
+                    <path d="M14 18h12v8H14v-8zm0 20h12v8H14v-8zm24-10h12v8H38v-8z" fill="#2ecc71"/>
+                    <path d="M26 22h6v10h6M26 42h6V32" stroke="#2ecc71" stroke-width="4" stroke-linecap="round"/>
+                </svg>
+                <span class="brand-font">Arena<span class="highlight">Flex</span></span>
+            </a>
+
+            <!-- Botão Hamburger para Mobile (Controlado por Media Query + JS) -->
+            <button class="hamburger-btn" id="hamburgerBtn" aria-label="Abrir Menu de Navegação" onclick="toggleMobileMenu()">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+
+            <!-- Lista de Navegação (5 páginas estruturadas conforme o enunciado) -->
+            <ul class="nav-menu" id="navMenu">
+                <li><a class="nav-link" href="index.html">1. Início</a></li>
+                <li><a class="nav-link" href="torneios.html">2. Criar Torneio / Sorteio</a></li>
+                <li><a class="nav-link" href="equipas.html">3. Equipas & Simulador</a></li>
+                <li><a class="nav-link" href="multimedia.html">4. Multimédia & Mapa</a></li>
+                <li><a class="nav-link active" href="contactos.html">5. Contactos</a></li>
+                <li><a class="nav-link nav-cta" href="torneios.html">+ Novo Campeonato</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- ======================================================================
+         PÁGINA 5: CONTACTOS E MEMÓRIA DESCRITIVA ACADÉMICA (contactos.html)
+         Cumpre os requisitos: Formulário com campos, radio buttons, checkboxes,
+         textarea e validação em JavaScript com mensagem personalizada.
+         ====================================================================== -->
+    <main id="page-contactos" class="page-section active-page">
+        <div class="container">
+            <div class="section-header" style="justify-content:center; text-align:center;">
+                <div>
+                    <h2 class="section-title">Contactos & Suporte</h2>
+                    <p class="section-subtitle">Envie sugestões ou requisite apoio para o seu evento desportivo.</p>
+                </div>
+            </div>
+
+            <div class="contact-form-wrapper">
+                <!-- REQUISITO PDF: Formulário com campos, radio buttons, checkboxes e textarea + validação JS -->
+                <div class="config-panel">
+                    <div class="config-panel-header">
+                        <h3>✉️ Formulário de Contacto & Pedido de Evento</h3>
+                    </div>
+                    <div class="config-panel-body">
+                        <form id="contactForm" onsubmit="validateAndSubmitContactForm(event)" novalidate>
+                            <div class="form-group" style="margin-bottom:1rem;">
+                                <label class="form-label" for="contactName">Nome Completo *</label>
+                                <input type="text" id="contactName" class="form-control" placeholder="Ex: João Silva">
+                            </div>
+
+                            <div class="form-group" style="margin-bottom:1rem;">
+                                <label class="form-label" for="contactEmail">Endereço de E-mail *</label>
+                                <input type="email" id="contactEmail" class="form-control" placeholder="exemplo@islasantarem.pt">
+                            </div>
+
+                            <!-- Radio Buttons obrigatórios -->
+                            <div class="form-group" style="margin-bottom:1rem;">
+                                <label class="form-label">Perfil de Utilizador (Radio Buttons) *</label>
+                                <div class="options-row">
+                                    <label class="check-label">
+                                        <input type="radio" name="contactProfile" value="Organizador Amador" checked>
+                                        Organizador Casual
+                                    </label>
+                                    <label class="check-label">
+                                        <input type="radio" name="contactProfile" value="Clube / Associação">
+                                        Clube / Associação
+                                    </label>
+                                    <label class="check-label">
+                                        <input type="radio" name="contactProfile" value="Estudante / Docente">
+                                        Comunidade Académica
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Checkboxes obrigatórias -->
+                            <div class="form-group" style="margin-bottom:1rem;">
+                                <label class="form-label">Funcionalidades de Interesse (Checkboxes) *</label>
+                                <div class="options-row">
+                                    <label class="check-label">
+                                        <input type="checkbox" name="contactInterest" value="Sorteio Eliminatórias" checked>
+                                        Sorteio de Eliminatórias
+                                    </label>
+                                    <label class="check-label">
+                                        <input type="checkbox" name="contactInterest" value="Gestão de Ligas">
+                                        Gestão de Ligas
+                                    </label>
+                                    <label class="check-label">
+                                        <input type="checkbox" name="contactInterest" value="Quadros Multi-Fase">
+                                        Fase de Grupos
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Textarea obrigatória -->
+                            <div class="form-group" style="margin-bottom:1rem;">
+                                <label class="form-label" for="contactMessage">Mensagem ou Descrição do Torneio (Textarea) *</label>
+                                <textarea id="contactMessage" class="form-control" rows="4" placeholder="Descreva a sua dúvida ou o campeonato que pretende organizar..."></textarea>
+                            </div>
+
+                            <div style="margin-bottom:1.25rem;">
+                                <label class="check-label">
+                                    <input type="checkbox" id="contactTerms">
+                                    Aceito o tratamento dos dados para resposta ao pedido *
+                                </label>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary" style="width:100%;">
+                                Enviar Mensagem Validada
+                            </button>
+
+                            <!-- Caixa de feedback personalizado ao utilizador -->
+                            <div id="contactFeedbackBox" style="display:none; margin-top:1rem; padding:1rem; border-radius:var(--radius-sm); font-size:0.9rem;"></div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Notificação Toast Flutuante (Substitui qualquer uso de alert()) -->
+    <div id="toastNotification" class="toast-notification" role="status" aria-live="polite">
+        <span id="toastIcon" style="font-size:1.25rem;">✅</span>
+        <span id="toastMessage">Operação realizada com sucesso!</span>
+    </div>
+
+    <!-- Rodapé do Website -->
+    <footer class="site-footer">
+        <div class="container" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+            <div>
+                <strong class="brand-font" style="color:var(--text-main); font-size:1.05rem;">Arena<span style="color:var(--accent-green);">Flex</span></strong>
+                <span> — Programação Web TeSP 2026/2027 • ISLA Santarém</span>
+            </div>
+            <div style="display:flex; gap:1.25rem;">
+                <a href="index.html">Início</a>
+                <a href="torneios.html">Criar Torneio</a>
+                <a href="equipas.html">Equipas</a>
+                <a href="multimedia.html">Multimédia</a>
+                <a href="contactos.html">Contactos</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Equipas & Simulador | ArenaFlex</title>
+    
+    <!-- REQUISITO PDF: Favicon (Ícone da aba do navegador em SVG inline) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f171e'/%3E%3Cpath d='M16 18h10v8H16v-8zm0 20h10v8H16v-8zm22-10h12v8H38v-8z' fill='%232ecc71'/%3E%3Cpath d='M26 22h6v10h6M26 42h6V32' stroke='%232ecc71' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+
+    <!-- Fonte tipográfica desportiva e moderna (Inter & Chakra Petch) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+
+    <!-- ======================================================================
+         CABEÇALHO E MENU DE NAVEGAÇÃO RESPONSIVO
+         ====================================================================== -->
+    <header class="site-header">
+        <div class="container navbar">
+            <a href="index.html" class="brand-logo">
+                <svg width="32" height="32" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                    <rect width="64" height="64" rx="14" fill="#18222d" stroke="#2ecc71" stroke-width="3"/>
+                    <path d="M14 18h12v8H14v-8zm0 20h12v8H14v-8zm24-10h12v8H38v-8z" fill="#2ecc71"/>
+                    <path d="M26 22h6v10h6M26 42h6V32" stroke="#2ecc71" stroke-width="4" stroke-linecap="round"/>
+                </svg>
+                <span class="brand-font">Arena<span class="highlight">Flex</span></span>
+            </a>
+
+            <!-- Botão Hamburger para Mobile (Controlado por Media Query + JS) -->
+            <button class="hamburger-btn" id="hamburgerBtn" aria-label="Abrir Menu de Navegação" onclick="toggleMobileMenu()">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+
+            <!-- Lista de Navegação (5 páginas estruturadas conforme o enunciado) -->
+            <ul class="nav-menu" id="navMenu">
+                <li><a class="nav-link" href="index.html">1. Início</a></li>
+                <li><a class="nav-link" href="torneios.html">2. Criar Torneio / Sorteio</a></li>
+                <li><a class="nav-link active" href="equipas.html">3. Equipas & Simulador</a></li>
+                <li><a class="nav-link" href="multimedia.html">4. Multimédia & Mapa</a></li>
+                <li><a class="nav-link" href="contactos.html">5. Contactos</a></li>
+                <li><a class="nav-link nav-cta" href="torneios.html">+ Novo Campeonato</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- ======================================================================
+         PÁGINA 3: EQUIPAS, ATLETAS E SIMULADOR DE INSCRIÇÃO/PRÉMIOS (equipas.html)
+         Cumpre os exemplos JS do PDF: Cálculo de preços, descontos e verificação de idade
+         ====================================================================== -->
+    <main id="page-equipas" class="page-section active-page">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Diretório de Equipas & Simulador de Inscrição</h2>
+                    <p class="section-subtitle">Consulte os clubes/atletas do campeonato atual e calcule taxas de inscrição, descontos de estudante e prémios.</p>
+                </div>
+                <a href="torneios.html" class="btn btn-primary btn-sm">Editar Equipas no Sorteio</a>
+            </div>
+
+            <!-- Simulador de Inscrição, Descontos e Verificação de Idade (Requisito explícito de exemplos JS do PDF) -->
+            <div class="config-panel" style="margin-bottom: 2.5rem;">
+                <div class="config-panel-header">
+                    <div>
+                        <h3>🧮 Simulador de Inscrição, Descontos e Prémio Final</h3>
+                        <p style="font-size:0.85rem; color:var(--text-muted);">Demonstração de variáveis, operadores aritméticos, comparação, lógicos e estrutura if...else.</p>
+                    </div>
+                </div>
+                <div class="config-panel-body">
+                    <div class="form-grid-3">
+                        <div class="form-group">
+                            <label class="form-label" for="simCaptainAge">Idade do Capitão / Responsável *</label>
+                            <input type="number" id="simCaptainAge" class="form-control" value="20" min="10" max="90">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="simTeamCount">Nº de Equipas/Jogadores no Torneio</label>
+                            <input type="number" id="simTeamCount" class="form-control" value="8" min="2" max="64">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="simFeePerTeam">Valor Base por Inscrição (€)</label>
+                            <input type="number" id="simFeePerTeam" class="form-control" value="15" min="0" step="0.5">
+                        </div>
+                    </div>
+
+                    <div class="options-row" style="margin-bottom:1.25rem;">
+                        <label class="check-label">
+                            <input type="checkbox" id="simStudentDiscount" checked>
+                            Desconto Estudante ISLA / Universitário (-20%)
+                        </label>
+                        <label class="check-label">
+                            <input type="checkbox" id="simEarlyBird">
+                            Inscrição Antecipada (-10% extra)
+                        </label>
+                        <label class="check-label">
+                            <input type="checkbox" id="simRefereePack">
+                            Incluir Kit Árbitro & Bolas (+25€ fixos)
+                        </label>
+                    </div>
+
+                    <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem; background:var(--bg-input); padding:1.25rem; border-radius:var(--radius-md); border:1px solid var(--border-color);">
+                        <div id="simResultText" style="font-size:0.95rem;">
+                            Clique em <strong>"Calcular Orçamento & Prémio"</strong> para verificar a idade e os descontos aplicáveis.
+                        </div>
+                        <button type="button" class="btn btn-primary" onclick="calculateTournamentBudget()">
+                            Calcular Orçamento & Prémio
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grelha de Equipas / Atletas Sincronizada com o Torneio Ativo -->
+            <h3 style="font-size:1.35rem; margin-bottom:0.5rem;">Participantes Registados no Quadro Atual</h3>
+            <p style="font-size:0.9rem; color:var(--text-muted);">Estes participantes estão sincronizados com o seu sorteio ativo na página "Criar Torneio / Sorteio".</p>
+            <div class="directory-grid" id="rosterDirectoryGrid">
+                <!-- Preenchido via JS -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Notificação Toast Flutuante (Substitui qualquer uso de alert()) -->
+    <div id="toastNotification" class="toast-notification" role="status" aria-live="polite">
+        <span id="toastIcon" style="font-size:1.25rem;">✅</span>
+        <span id="toastMessage">Operação realizada com sucesso!</span>
+    </div>
+
+    <!-- Rodapé do Website -->
+    <footer class="site-footer">
+        <div class="container" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+            <div>
+                <strong class="brand-font" style="color:var(--text-main); font-size:1.05rem;">Arena<span style="color:var(--accent-green);">Flex</span></strong>
+                <span> — Programação Web TeSP 2026/2027 • ISLA Santarém</span>
+            </div>
+            <div style="display:flex; gap:1.25rem;">
+                <a href="index.html">Início</a>
+                <a href="torneios.html">Criar Torneio</a>
+                <a href="equipas.html">Equipas</a>
+                <a href="multimedia.html">Multimédia</a>
+                <a href="contactos.html">Contactos</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

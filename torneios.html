@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criar Torneio / Sorteio | ArenaFlex</title>
+    
+    <!-- REQUISITO PDF: Favicon (Ícone da aba do navegador em SVG inline) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f171e'/%3E%3Cpath d='M16 18h10v8H16v-8zm0 20h10v8H16v-8zm22-10h12v8H38v-8z' fill='%232ecc71'/%3E%3Cpath d='M26 22h6v10h6M26 42h6V32' stroke='%232ecc71' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+
+    <!-- Fonte tipográfica desportiva e moderna (Inter & Chakra Petch) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+
+    <!-- ======================================================================
+         CABEÇALHO E MENU DE NAVEGAÇÃO RESPONSIVO
+         ====================================================================== -->
+    <header class="site-header">
+        <div class="container navbar">
+            <a href="index.html" class="brand-logo">
+                <svg width="32" height="32" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                    <rect width="64" height="64" rx="14" fill="#18222d" stroke="#2ecc71" stroke-width="3"/>
+                    <path d="M14 18h12v8H14v-8zm0 20h12v8H14v-8zm24-10h12v8H38v-8z" fill="#2ecc71"/>
+                    <path d="M26 22h6v10h6M26 42h6V32" stroke="#2ecc71" stroke-width="4" stroke-linecap="round"/>
+                </svg>
+                <span class="brand-font">Arena<span class="highlight">Flex</span></span>
+            </a>
+
+            <!-- Botão Hamburger para Mobile (Controlado por Media Query + JS) -->
+            <button class="hamburger-btn" id="hamburgerBtn" aria-label="Abrir Menu de Navegação" onclick="toggleMobileMenu()">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+
+            <!-- Lista de Navegação (5 páginas estruturadas conforme o enunciado) -->
+            <ul class="nav-menu" id="navMenu">
+                <li><a class="nav-link" href="index.html">1. Início</a></li>
+                <li><a class="nav-link active" href="torneios.html">2. Criar Torneio / Sorteio</a></li>
+                <li><a class="nav-link" href="equipas.html">3. Equipas & Simulador</a></li>
+                <li><a class="nav-link" href="multimedia.html">4. Multimédia & Mapa</a></li>
+                <li><a class="nav-link" href="contactos.html">5. Contactos</a></li>
+                <li><a class="nav-link nav-cta" href="torneios.html">+ Novo Campeonato</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- ======================================================================
+         PÁGINA 2: CRIAR TORNEIO / SORTEIO E LIGA (torneios.html)
+         Inspirado nos prints do Score7 e KeepTheScore
+         ====================================================================== -->
+    <main id="page-torneios" class="page-section active-page">
+        <div class="container creator-wrapper">
+
+            <!-- PAINEL DE CONFIGURAÇÃO DO CAMPEONATO -->
+            <div class="config-panel" id="configPanelBox">
+                <div class="config-panel-header">
+                    <div>
+                        <h2 style="font-size:1.45rem;">Criar ou Configurar o seu Campeonato</h2>
+                        <p style="font-size:0.86rem; color:var(--text-muted);">Escolha o formato do quadro, o número de jogadores/equipas e como funciona a pontuação.</p>
+                    </div>
+                    <div class="btn-group">
+                        <button type="button" class="btn btn-secondary btn-sm" onclick="toggleConfigCollapse()" id="toggleConfigBtn">
+                            Esconder / Mostrar Menu
+                        </button>
+                    </div>
+                </div>
+
+                <div class="config-panel-body" id="configPanelBody">
+                    <!-- PASSO 1: ESCOLHA VISUAL DO QUADRO (Inspirado em KeepTheScore) -->
+                    <label class="form-label" style="display:block; margin-bottom:0.75rem; font-size:0.95rem;">
+                        1. Escolha o Tipo de Quadro / Formato de Competição:
+                    </label>
+
+                    <div class="board-type-grid">
+                        <!-- Cartão 1: Tournament Bracket -->
+                        <div class="board-card selected-bracket active" id="cardType-knockout" onclick="selectBoardType('knockout')">
+                            <div class="board-check-badge">✓</div>
+                            <div class="board-graphic">
+                                <svg width="170" height="86" viewBox="0 0 170 86" fill="none">
+                                    <rect x="6" y="8" width="44" height="14" rx="3" fill="#e05246"/>
+                                    <rect x="6" y="26" width="44" height="14" rx="3" fill="#e05246"/>
+                                    <rect x="6" y="48" width="44" height="14" rx="3" fill="#e05246"/>
+                                    <rect x="6" y="66" width="44" height="14" rx="3" fill="#e05246"/>
+                                    <path d="M50 15h12v18H50M50 55h12v18H50M62 24h10M62 64h10" stroke="#e05246" stroke-width="2"/>
+                                    <rect x="72" y="17" width="44" height="14" rx="3" fill="#e05246"/>
+                                    <rect x="72" y="57" width="44" height="14" rx="3" fill="#e05246"/>
+                                    <path d="M116 24h10v40h-10M126 44h10" stroke="#e05246" stroke-width="2"/>
+                                    <rect x="136" y="37" width="30" height="14" rx="3" fill="#e05246"/>
+                                </svg>
+                            </div>
+                            <div class="board-info">
+                                <h4 style="color:#f87171;">Eliminatória (Bracket)</h4>
+                                <p>Sorteio em árvore (Mata-Mata). Quem vence passa imediatamente à fase seguinte.</p>
+                            </div>
+                        </div>
+
+                        <!-- Cartão 2: Leaderboard / Liga -->
+                        <div class="board-card" id="cardType-league" onclick="selectBoardType('league')">
+                            <div class="board-check-badge">✓</div>
+                            <div class="board-graphic">
+                                <svg width="170" height="86" viewBox="0 0 170 86" fill="none">
+                                    <rect x="12" y="10" width="146" height="13" rx="3" fill="#3b82f6"/>
+                                    <rect x="12" y="28" width="146" height="13" rx="3" fill="#64748b"/>
+                                    <rect x="12" y="46" width="146" height="13" rx="3" fill="#64748b"/>
+                                    <rect x="12" y="64" width="146" height="13" rx="3" fill="#64748b"/>
+                                </svg>
+                            </div>
+                            <div class="board-info">
+                                <h4 style="color:#60a5fa;">Liga / Pontos Corridos</h4>
+                                <p>Tabela classificativa completa e jornadas. Todos jogam contra todos.</p>
+                            </div>
+                        </div>
+
+                        <!-- Cartão 3: Multistage / Scoresheet -->
+                        <div class="board-card" id="cardType-multistage" onclick="selectBoardType('multistage')">
+                            <div class="board-check-badge">✓</div>
+                            <div class="board-graphic">
+                                <svg width="170" height="86" viewBox="0 0 170 86" fill="none">
+                                    <rect x="10" y="10" width="32" height="11" rx="2" fill="#14b8a6"/>
+                                    <rect x="48" y="10" width="32" height="11" rx="2" fill="#14b8a6"/>
+                                    <rect x="86" y="10" width="32" height="11" rx="2" fill="#14b8a6"/>
+                                    <rect x="124" y="10" width="32" height="11" rx="2" fill="#14b8a6"/>
+                                    <rect x="10" y="27" width="32" height="11" rx="2" fill="#475569"/>
+                                    <rect x="48" y="27" width="32" height="11" rx="2" fill="#475569"/>
+                                    <rect x="86" y="27" width="32" height="11" rx="2" fill="#475569"/>
+                                    <rect x="124" y="27" width="32" height="11" rx="2" fill="#475569"/>
+                                    <rect x="10" y="44" width="32" height="11" rx="2" fill="#475569"/>
+                                    <rect x="48" y="44" width="32" height="11" rx="2" fill="#475569"/>
+                                    <rect x="86" y="44" width="32" height="11" rx="2" fill="#475569"/>
+                                    <rect x="124" y="44" width="32" height="11" rx="2" fill="#475569"/>
+                                    <rect x="10" y="61" width="32" height="11" rx="2" fill="#475569"/>
+                                    <rect x="48" y="61" width="32" height="11" rx="2" fill="#475569"/>
+                                    <rect x="86" y="61" width="32" height="11" rx="2" fill="#475569"/>
+                                    <rect x="124" y="61" width="32" height="11" rx="2" fill="#475569"/>
+                                </svg>
+                            </div>
+                            <div class="board-info">
+                                <h4 style="color:#2dd4bf;">Multi-Fase (Grupos + Playoff)</h4>
+                                <p>1ª Fase em Grupos (A e B) seguida de Eliminatória entre os melhores classificados.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PASSO 2: CONFIGURAÇÃO ABRANGENTE DE PARTICIPANTES E PONTUAÇÃO (Inspirado em Score7) -->
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label class="form-label" for="tourneyTitleInput">Título do Campeonato / Quadro *</label>
+                            <input type="text" id="tourneyTitleInput" class="form-control" value="Campeonato ArenaFlex 2026" placeholder="Ex: Torneio de Verão Entre Amigos">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="customModalityInput">Etiqueta de Modalidade / Jogo (Livre)</label>
+                            <input type="text" id="customModalityInput" class="form-control" value="Desporto Casual / Livre" placeholder="Ex: Futsal, Padel, FIFA, Ping-Pong, Sueca...">
+                        </div>
+                    </div>
+
+                    <div class="form-grid-3">
+                        <!-- Tipo de Participante (Radio Buttons) -->
+                        <div class="form-group">
+                            <label class="form-label">Tipo de Participantes *</label>
+                            <div class="options-row">
+                                <label class="check-label">
+                                    <input type="radio" name="participantType" value="Equipas" checked onchange="handleParticipantTypeChange()">
+                                    Equipas / Duplas
+                                </label>
+                                <label class="check-label">
+                                    <input type="radio" name="participantType" value="Jogadores" onchange="handleParticipantTypeChange()">
+                                    Jogadores Individuais
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Stepper de Quantidade de Participantes (- [ 8 ] +) -->
+                        <div class="form-group">
+                            <label class="form-label" for="participantCountInput">
+                                Número de Participantes * <span id="countHintText" style="color:var(--accent-green); font-size:0.78rem;">(Potências: 4, 8 ou 16)</span>
+                            </label>
+                            <div class="stepper-control">
+                                <button type="button" class="stepper-btn" onclick="adjustParticipantCount(-1)">−</button>
+                                <input type="number" id="participantCountInput" class="form-control stepper-input" value="8" min="3" max="16" readonly>
+                                <button type="button" class="stepper-btn" onclick="adjustParticipantCount(1)">+</button>
+                            </div>
+                        </div>
+
+                        <!-- Como deve funcionar a Pontuação (Score Mode) -->
+                        <div class="form-group">
+                            <label class="form-label" for="scoreModeSelect">Como funciona o Resultado / Score? *</label>
+                            <select id="scoreModeSelect" class="form-control" onchange="updateScoreLabels()">
+                                <option value="points">Pontuação Numérica (Golos / Pontos / Jogos)</option>
+                                <option value="sets">Sets / Melhor de N (Ex: 2-0, 2-1, 3-2)</option>
+                                <option value="winonly">Apenas Escolher Vencedor (1 Clique Rápido)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Regras de Pontuação da Tabela e Opções Extra -->
+                    <div class="form-grid-3" id="pointsRuleRow">
+                        <div class="form-group">
+                            <label class="form-label" for="scoreUnitInput">Nome da Unidade de Score</label>
+                            <input type="text" id="scoreUnitInput" class="form-control" value="Golos / Pts" placeholder="Ex: Golos, Sets, Rondas, Pontos">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Pontos na Tabela (Vitória / Empate / Derrota)</label>
+                            <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:0.5rem;">
+                                <input type="number" id="ptsWinInput" class="form-control" value="3" title="Pontos por Vitória" placeholder="V: 3">
+                                <input type="number" id="ptsDrawInput" class="form-control" value="1" title="Pontos por Empate" placeholder="E: 1">
+                                <input type="number" id="ptsLossInput" class="form-control" value="0" title="Pontos por Derrota" placeholder="D: 0">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Regras Adicionais do Sorteio (Checkboxes)</label>
+                            <div class="options-row" style="padding:0;">
+                                <label class="check-label" title="Cria jogo extra para decidir o 3º e 4º lugar nas eliminatórias">
+                                    <input type="checkbox" id="thirdPlaceCheck" checked>
+                                    Jogo 3º/4º Lugar
+                                </label>
+                                <label class="check-label" title="Nas ligas, gera jogos de Ida e Volta (2 voltas)">
+                                    <input type="checkbox" id="doubleRoundCheck">
+                                    Ida e Volta (2x)
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PASSO 3: PERSONALIZAR NOMES DAS EQUIPAS / JOGADORES E SORTEAR -->
+                    <div style="border-top: 1px solid var(--border-color); padding-top: 1.25rem; margin-top: 0.5rem;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
+                            <div>
+                                <label class="form-label" style="font-size:0.95rem;">
+                                    3. Personalizar Nomes e Cores das Equipas / Jogadores no Sorteio:
+                                </label>
+                                <p style="font-size:0.82rem; color:var(--text-muted);">Altere qualquer nome abaixo ou clique em "Baralhar Sorteio" para definir os confrontos aleatoriamente.</p>
+                            </div>
+                            <div class="btn-group">
+                                <button type="button" class="btn btn-secondary btn-sm" onclick="shuffleParticipantInputs()">
+                                    🎲 Baralhar Sorteio (Draw)
+                                </button>
+                                <button type="button" class="btn btn-secondary btn-sm" onclick="resetDefaultParticipantNames()">
+                                    🔄 Repor Nomes Padrão
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="participants-editor-grid" id="participantsEditorGrid">
+                            <!-- Gerado dinamicamente via JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Notas / Regulamento (Textarea) e Botão Principal de Geração -->
+                    <div class="form-grid-2" style="margin-top:1.25rem; align-items:end; margin-bottom:0;">
+                        <div class="form-group">
+                            <label class="form-label" for="tourneyNotesInput">Regulamento / Notas do Campeonato (Opcional)</label>
+                            <textarea id="tourneyNotesInput" class="form-control" rows="2" placeholder="Ex: Jogos de 15 minutos. Em caso de empate na eliminatória, decide-se por penáltis / ponto de ouro."></textarea>
+                        </div>
+                        <div style="display:flex; justify-content:flex-end; gap:0.75rem;">
+                            <button type="button" class="btn btn-secondary" onclick="autoSimulateRemainingMatches()">
+                                🤖 Simular Resultados Aleatórios
+                            </button>
+                            <button type="button" class="btn btn-primary" onclick="generateCompetitionFromForm()">
+                                🚀 Gerar Sorteio / Quadro Oficial
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================================================================
+                 PASSO 4: QUADRO INTERATIVO (VISÃO GERAL + BRACKET + LIGA)
+                 ================================================================== -->
+            <div class="tournament-workspace" id="tournamentWorkspace">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:1rem;">
+                    <div>
+                        <div style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap;">
+                            <span class="badge-pill" id="liveFormatBadge" style="margin:0;">Eliminatória</span>
+                            <span style="font-size:0.85rem; color:var(--text-muted);" id="liveModalityLabel">Desporto Casual</span>
+                        </div>
+                        <h2 style="font-size:1.8rem; margin-top:0.35rem;" id="liveTourneyTitle">Campeonato ArenaFlex 2026</h2>
+                        <p style="font-size:0.88rem; color:var(--text-muted);" id="liveTourneyNotes">
+                            Introduza os resultados de cada partida ou clique diretamente no nome da equipa/jogador para o passar à fase seguinte!
+                        </p>
+                    </div>
+                    <div class="btn-group">
+                        <button type="button" class="btn btn-secondary btn-sm" onclick="shuffleActiveCompetition()">
+                            🎲 Novo Sorteio
+                        </button>
+                        <button type="button" class="btn btn-secondary btn-sm" onclick="autoSimulateRemainingMatches()">
+                            ⚡ Preencher Resultados
+                        </button>
+                        <button type="button" class="btn btn-secondary btn-sm" onclick="clearAllScores()">
+                            🧹 Limpar Scores
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Visão Geral do Campeonato (Calculada com operadores aritméticos em JS) -->
+                <div class="workspace-overview-bar">
+                    <div class="overview-metric">
+                        <span class="label">Progresso do Torneio</span>
+                        <strong class="value" id="metricProgress">0% (0/0 Jogos)</strong>
+                    </div>
+                    <div class="overview-metric">
+                        <span class="label" id="metricTotalScoreLabel">Total Golos / Pts</span>
+                        <strong class="value" id="metricTotalScore">0</strong>
+                    </div>
+                    <div class="overview-metric">
+                        <span class="label">Média por Partida</span>
+                        <strong class="value" id="metricAvgScore">0.0</strong>
+                    </div>
+                    <div class="overview-metric">
+                        <span class="label">Líder / Vencedor Atual</span>
+                        <strong class="value" id="metricCurrentLeader" style="color:var(--accent-green);">Em disputa</strong>
+                    </div>
+                </div>
+
+                <!-- Banner de Campeão Oficial (Aparece quando a competição termina) -->
+                <div class="champion-banner" id="championBanner" style="display:none;">
+                    <div>
+                        <span style="font-size:0.8rem; text-transform:uppercase; font-weight:700; color:var(--accent-green);">🏆 Campeão Oficial Consagrado</span>
+                        <h3 style="font-size:1.5rem;" id="championNameDisplay">—</h3>
+                    </div>
+                    <span style="font-size:0.9rem; color:var(--text-muted);" id="championRunnerUpDisplay">Parabéns a todos os participantes!</span>
+                </div>
+
+                <!-- Contentor Dinâmico onde é desenhada a Eliminatória (Bracket), Liga ou Multi-Fase -->
+                <div id="liveCompetitionRenderArea"></div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Notificação Toast Flutuante (Substitui qualquer uso de alert()) -->
+    <div id="toastNotification" class="toast-notification" role="status" aria-live="polite">
+        <span id="toastIcon" style="font-size:1.25rem;">✅</span>
+        <span id="toastMessage">Operação realizada com sucesso!</span>
+    </div>
+
+    <!-- Rodapé do Website -->
+    <footer class="site-footer">
+        <div class="container" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+            <div>
+                <strong class="brand-font" style="color:var(--text-main); font-size:1.05rem;">Arena<span style="color:var(--accent-green);">Flex</span></strong>
+                <span> — Programação Web TeSP 2026/2027 • ISLA Santarém</span>
+            </div>
+            <div style="display:flex; gap:1.25rem;">
+                <a href="index.html">Início</a>
+                <a href="torneios.html">Criar Torneio</a>
+                <a href="equipas.html">Equipas</a>
+                <a href="multimedia.html">Multimédia</a>
+                <a href="contactos.html">Contactos</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
