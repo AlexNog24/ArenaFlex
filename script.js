@@ -166,9 +166,7 @@ function toggleConfigCollapse() {
     }
 }
 
-/* ========================================================================
-   2. CONFIGURADOR DO CAMPEONATO (Seletores Visuais, Stepper e Participantes)
-   ======================================================================== */
+// 2. CONFIGURADOR DO CAMPEONATO (Seletores Visuais, Stepper e Participantes)
 function selectBoardType(type) {
     activeTournament.boardType = type;
 

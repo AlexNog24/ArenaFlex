@@ -1,6 +1,4 @@
-/* ------------------------------------------------------------------
-           1. VARIÁVEIS CSS E RESET (Inspirado em Score7 & KeepTheScore)
-           ------------------------------------------------------------------ */
+/* 1. VARIÁVEIS CSS E RESET */
 :root {
   --bg-primary: #0b1015;
   --bg-secondary: #131b23;
@@ -92,9 +90,7 @@ img {
   padding: 0 1.25rem;
 }
 
-/* ------------------------------------------------------------------
-           2. MENU DE NAVEGAÇÃO E HAMBURGER (Responsivo com Media Query)
-           ------------------------------------------------------------------ */
+/* 2. MENU DE NAVEGAÇÃO E HAMBURGER (Responsivo com Media Query)*/
 .site-header {
   position: sticky;
   top: 0;
@@ -215,9 +211,7 @@ img {
   background-color: var(--accent-green);
 }
 
-/* ------------------------------------------------------------------
-           3. GESTÃO DE PÁGINAS / VISTAS E EFEITO PARALLAX
-           ------------------------------------------------------------------ */
+/*3. GESTÃO DE PÁGINAS / VISTAS E EFEITO PARALLAX*/
 .page-section {
   display: none;
   padding-bottom: 4rem;
@@ -239,7 +233,7 @@ img {
   }
 }
 
-/* REQUISITO PDF: Efeito Visual Parallax */
+/*Efeito Visual Parallax */
 .hero-parallax {
   position: relative;
   background-image:
@@ -412,9 +406,7 @@ img {
   color: var(--accent-green);
 }
 
-/* ------------------------------------------------------------------
-           4. SECÇÕES GERAIS, GRELHAS E CARTÕES
-           ------------------------------------------------------------------ */
+/*4. SECÇÕES GERAIS, GRELHAS E CARTÕES*/
 .section-header {
   margin: 3rem 0 1.75rem;
   display: flex;
@@ -516,9 +508,7 @@ img {
   color: #2dd4bf;
 }
 
-/* ------------------------------------------------------------------
-           5. CRIADOR DE TORNEIOS E LIGAS (Inspirado em KeepTheScore & Score7)
-           ------------------------------------------------------------------ */
+/*5. CRIADOR DE TORNEIOS E LIGAS*/
 .creator-wrapper {
   margin-top: 2rem;
   display: grid;
@@ -549,7 +539,7 @@ img {
   padding: 1.75rem;
 }
 
-/* Seletores Visuais KeepTheScore (Tournament Bracket, Leaderboard, Scoresheet) */
+/* Seletores Visuais (Tournament Bracket, Leaderboard, Scoresheet) */
 .board-type-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -682,7 +672,7 @@ img {
   box-shadow: 0 0 0 3px var(--accent-green-glow);
 }
 
-/* Stepper de número de participantes (- [ 8 ] +) igual ao Score7 */
+/* Stepper de número de participantes*/
 .stepper-control {
   display: flex;
   align-items: center;
@@ -796,9 +786,7 @@ img {
   border-bottom: 1px solid var(--accent-green);
 }
 
-/* ------------------------------------------------------------------
-           6. ÁREA DE VISUALIZAÇÃO DO TORNEIO: SORTEIO (BRACKET) E LIGA
-           ------------------------------------------------------------------ */
+/* ÁREA DE VISUALIZAÇÃO DO TORNEIO: SORTEIO (BRACKET) E LIGA*/
 .tournament-workspace {
   background-color: var(--bg-secondary);
   border: 1px solid var(--border-color);
@@ -860,7 +848,7 @@ img {
   gap: 1rem;
 }
 
-/* ÁRVORE DE ELIMINATÓRIAS (KNOCKOUT BRACKET TREE) */
+/* BRACKET ELIMINATÓRIAS */
 .bracket-scroll-container {
   overflow-x: auto;
   padding: 1rem 0.5rem 1.5rem;
@@ -1098,9 +1086,7 @@ img {
   gap: 0.35rem;
 }
 
-/* ------------------------------------------------------------------
-           7. PÁGINA EQUIPAS & SIMULADOR DE INSCRIÇÃO/PRÉMIOS
-           ------------------------------------------------------------------ */
+/*7. PÁGINA EQUIPAS & SIMULADOR DE INSCRIÇÃO/PRÉMIOS*/
 .directory-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -1121,9 +1107,7 @@ img {
   transform: translateY(-3px);
 }
 
-/* ------------------------------------------------------------------
-           8. PÁGINA MULTIMÉDIA & IFRAME MAPA
-           ------------------------------------------------------------------ */
+/*8. PÁGINA MULTIMÉDIA & IFRAME MAPA*/
 .media-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1150,9 +1134,7 @@ img {
   border: 0;
 }
 
-/* ------------------------------------------------------------------
-           9. NOTIFICAÇÃO TOAST PERSONALIZADA E RODAPÉ
-           ------------------------------------------------------------------ */
+/*9. NOTIFICAÇÃO TOAST PERSONALIZADA E RODAPÉ*/
 .toast-notification {
   position: fixed;
   bottom: 24px;
@@ -1183,9 +1165,7 @@ img {
   color: var(--text-muted);
 }
 
-/* ------------------------------------------------------------------
-           10. MEDIA QUERIES (REQUISITO PDF: Responsividade & Hamburger <= 768px)
-           ------------------------------------------------------------------ */
+/*10. MEDIA QUERIES*/
 @media (max-width: 992px) {
   .hero-grid,
   .league-layout,

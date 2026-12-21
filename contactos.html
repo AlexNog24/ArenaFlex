@@ -4,11 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contactos | ArenaFlex</title>
-    
-    <!-- REQUISITO PDF: Favicon (Ícone da aba do navegador em SVG inline) -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f171e'/%3E%3Cpath d='M16 18h10v8H16v-8zm0 20h10v8H16v-8zm22-10h12v8H38v-8z' fill='%232ecc71'/%3E%3Cpath d='M26 22h6v10h6M26 42h6V32' stroke='%232ecc71' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
-
-    <!-- Fonte tipográfica desportiva e moderna (Inter & Chakra Petch) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -16,9 +12,7 @@
 </head>
 <body>
 
-    <!-- ======================================================================
-         CABEÇALHO E MENU DE NAVEGAÇÃO RESPONSIVO
-         ====================================================================== -->
+    <!--CABEÇALHO E MENU DE NAVEGAÇÃO RESPONSIVO -->
     <header class="site-header">
         <div class="container navbar">
             <a href="index.html" class="brand-logo">
@@ -44,16 +38,10 @@
                 <li><a class="nav-link" href="equipas.html">3. Equipas & Simulador</a></li>
                 <li><a class="nav-link" href="multimedia.html">4. Multimédia & Mapa</a></li>
                 <li><a class="nav-link active" href="contactos.html">5. Contactos</a></li>
-                <li><a class="nav-link nav-cta" href="torneios.html">+ Novo Campeonato</a></li>
             </ul>
         </div>
     </header>
 
-    <!-- ======================================================================
-         PÁGINA 5: CONTACTOS E MEMÓRIA DESCRITIVA ACADÉMICA (contactos.html)
-         Cumpre os requisitos: Formulário com campos, radio buttons, checkboxes,
-         textarea e validação em JavaScript com mensagem personalizada.
-         ====================================================================== -->
     <main id="page-contactos" class="page-section active-page">
         <div class="container">
             <div class="section-header" style="justify-content:center; text-align:center;">
@@ -64,7 +52,7 @@
             </div>
 
             <div class="contact-form-wrapper">
-                <!-- REQUISITO PDF: Formulário com campos, radio buttons, checkboxes e textarea + validação JS -->
+                <!-- Formulário com campos, radio buttons, checkboxes, textarea e validação JS -->
                 <div class="config-panel">
                     <div class="config-panel-header">
                         <h3>✉️ Formulário de Contacto & Pedido de Evento</h3>
@@ -72,18 +60,18 @@
                     <div class="config-panel-body">
                         <form id="contactForm" onsubmit="validateAndSubmitContactForm(event)" novalidate>
                             <div class="form-group" style="margin-bottom:1rem;">
-                                <label class="form-label" for="contactName">Nome Completo *</label>
+                                <label class="form-label" for="contactName">Nome Completo </label>
                                 <input type="text" id="contactName" class="form-control" placeholder="Ex: João Silva">
                             </div>
 
                             <div class="form-group" style="margin-bottom:1rem;">
-                                <label class="form-label" for="contactEmail">Endereço de E-mail *</label>
+                                <label class="form-label" for="contactEmail">Endereço de E-mail </label>
                                 <input type="email" id="contactEmail" class="form-control" placeholder="exemplo@islasantarem.pt">
                             </div>
 
-                            <!-- Radio Buttons obrigatórios -->
+                            <!-- Radio Buttons -->
                             <div class="form-group" style="margin-bottom:1rem;">
-                                <label class="form-label">Perfil de Utilizador (Radio Buttons) *</label>
+                                <label class="form-label">Perfil de Utilizador</label>
                                 <div class="options-row">
                                     <label class="check-label">
                                         <input type="radio" name="contactProfile" value="Organizador Amador" checked>
@@ -100,9 +88,9 @@
                                 </div>
                             </div>
 
-                            <!-- Checkboxes obrigatórias -->
+                            <!-- Checkboxes -->
                             <div class="form-group" style="margin-bottom:1rem;">
-                                <label class="form-label">Funcionalidades de Interesse (Checkboxes) *</label>
+                                <label class="form-label">Funcionalidades de Interesse </label>
                                 <div class="options-row">
                                     <label class="check-label">
                                         <input type="checkbox" name="contactInterest" value="Sorteio Eliminatórias" checked>
@@ -119,16 +107,16 @@
                                 </div>
                             </div>
 
-                            <!-- Textarea obrigatória -->
+                            <!-- Textarea -->
                             <div class="form-group" style="margin-bottom:1rem;">
-                                <label class="form-label" for="contactMessage">Mensagem ou Descrição do Torneio (Textarea) *</label>
+                                <label class="form-label" for="contactMessage">Mensagem ou Descrição do Torneio </label>
                                 <textarea id="contactMessage" class="form-control" rows="4" placeholder="Descreva a sua dúvida ou o campeonato que pretende organizar..."></textarea>
                             </div>
 
                             <div style="margin-bottom:1.25rem;">
                                 <label class="check-label">
                                     <input type="checkbox" id="contactTerms">
-                                    Aceito o tratamento dos dados para resposta ao pedido *
+                                    Aceito o tratamento dos dados para resposta ao pedido
                                 </label>
                             </div>
 
@@ -145,7 +133,7 @@
         </div>
     </main>
 
-    <!-- Notificação Toast Flutuante (Substitui qualquer uso de alert()) -->
+    <!-- Notificação Toast Flutuante -->
     <div id="toastNotification" class="toast-notification" role="status" aria-live="polite">
         <span id="toastIcon" style="font-size:1.25rem;">✅</span>
         <span id="toastMessage">Operação realizada com sucesso!</span>
