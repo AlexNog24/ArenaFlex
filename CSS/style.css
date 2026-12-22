@@ -1,13 +1,19 @@
-/* 1. VARIÁVEIS CSS E RESET */
+/* VARIÁVEIS CSS GLOBAIS (:root) E RESET BASE
+   Define a paleta de cores escura desportiva, raios de borda, sombras e
+   transições reutilizadas em todas as páginas do ArenaFlex */
 :root {
+  /* Cores de fundo */
   --bg-primary: #0b1015;
   --bg-secondary: #131b23;
   --bg-card: #19232d;
   --bg-card-hover: #202d3a;
   --bg-input: #0e151c;
+
+  /* Cores das bordas */
   --border-color: #283747;
   --border-focus: #2ecc71;
 
+  /* Cores de destaque por função / formato de torneio */
   --accent-green: #2ecc71;
   --accent-green-dark: #25a25a;
   --accent-green-glow: rgba(46, 204, 113, 0.18);
@@ -16,10 +22,12 @@
   --accent-teal: #14b8a6;
   --accent-amber: #f59e0b;
 
+  /* Hierarquia de cores de texto */
   --text-main: #f1f5f9;
   --text-muted: #94a3b8;
   --text-dim: #64748b;
 
+  /* Arredondamento dos cantos, sombra padrão e curva de transição suave */
   --radius-sm: 6px;
   --radius-md: 10px;
   --radius-lg: 14px;
@@ -27,16 +35,19 @@
   --transition-default: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+/* remove margens/paddings padrão dos navegadores e usa border-box */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+/* Ativa deslocação suave*/
 html {
   scroll-behavior: smooth;
 }
 
+/* layout flex vertical com altura mínima do ecrã para manter o rodapé em baixo */
 body {
   font-family:
     "Inter",
@@ -52,6 +63,7 @@ body {
   overflow-x: hidden;
 }
 
+/* Fonte desportiva geométrica aplicada a títulos e nome da marca */
 h1,
 h2,
 h3,
@@ -61,28 +73,32 @@ h4,
   letter-spacing: 0.02em;
 }
 
+/* Estilo base para ligações sem sublinhado e com transição suave */
 a {
   color: var(--accent-green);
   text-decoration: none;
   transition: var(--transition-default);
 }
 
+/* Realce de cor ao passar o rato sobre links */
 a:hover {
   color: #58d68d;
 }
 
+/* Recuo padrão para listas ordenadas e não ordenadas */
 ul,
 ol {
   padding-left: 1.25rem;
 }
 
+/* Imagens responsivas por defeito, evitando ultrapassar o contentor */
 img {
   max-width: 100%;
   height: auto;
   display: block;
 }
 
-/* Contentor padrão centrado */
+/* Contentor centralizado com largura máxima e espaçamento lateral */
 .container {
   width: 100%;
   max-width: 1280px;
@@ -90,7 +106,9 @@ img {
   padding: 0 1.25rem;
 }
 
-/* 2. MENU DE NAVEGAÇÃO E HAMBURGER (Responsivo com Media Query)*/
+/* CABEÇALHO FIXO, BARRA DE NAVEGAÇÃO E BOTÃO HAMBURGER RESPONSIVO */
+
+/* Cabeçalho fixo no topo com fundo semitransparente e desfoque */
 .site-header {
   position: sticky;
   top: 0;
@@ -100,6 +118,7 @@ img {
   border-bottom: 1px solid var(--border-color);
 }
 
+/* Linha horizontal interna do cabeçalho que alinha logótipo à esquerda e menu à direita */
 .navbar {
   display: flex;
   align-items: center;
@@ -107,6 +126,7 @@ img {
   height: 70px;
 }
 
+/* Logótipo */
 .brand-logo {
   display: flex;
   align-items: center;
@@ -117,14 +137,17 @@ img {
   cursor: pointer;
 }
 
+/* Mantém a cor principal do texto do logótipo mesmo no hover  */
 .brand-logo:hover {
   color: var(--text-main);
 }
 
+/* Destaque verde na palavra "Flex" do logótipo */
 .brand-logo span.highlight {
   color: var(--accent-green);
 }
 
+/* Lista horizontal dos links do menu em desktop */
 .nav-menu {
   display: flex;
   align-items: center;
@@ -133,6 +156,7 @@ img {
   padding: 0;
 }
 
+/* Estilo individual de cada botão/link de navegação */
 .nav-link {
   display: inline-flex;
   align-items: center;
@@ -148,11 +172,13 @@ img {
   transition: var(--transition-default);
 }
 
+/* Feedback visual subtil ao passar o rato sobre um link do menu */
 .nav-link:hover {
   color: var(--text-main);
   background-color: rgba(255, 255, 255, 0.04);
 }
 
+/* Estilo aplicado ao link da página atualmente aberta */
 .nav-link.active {
   color: var(--accent-green);
   background-color: var(--accent-green-glow);
@@ -160,6 +186,7 @@ img {
   font-weight: 600;
 }
 
+/* Botão de chamada para ação em destaque verde na barra de navegação */
 .nav-cta {
   background-color: var(--accent-green);
   color: #08120c !important;
@@ -170,12 +197,13 @@ img {
   box-shadow: 0 4px 14px rgba(46, 204, 113, 0.25);
 }
 
+/* Efeito de elevação e brilho no hover do botão CTA */
 .nav-cta:hover {
   background-color: #40d47e;
   transform: translateY(-1px);
 }
 
-/* Botão Hamburger (Escondido em Desktop) */
+/* Botão Hamburger para menu mobile  */
 .hamburger-btn {
   display: none;
   flex-direction: column;
@@ -189,6 +217,7 @@ img {
   z-index: 1010;
 }
 
+/* Cada uma das 3 barras horizontais do ícone hamburger */
 .hamburger-btn .bar {
   width: 100%;
   height: 3px;
@@ -197,6 +226,7 @@ img {
   transition: var(--transition-default);
 }
 
+/* Animação do ícone hamburger para X */
 .hamburger-btn.open .bar:nth-child(1) {
   transform: translateY(9px) rotate(45deg);
   background-color: var(--accent-green);
@@ -211,17 +241,21 @@ img {
   background-color: var(--accent-green);
 }
 
-/*3. GESTÃO DE PÁGINAS / VISTAS E EFEITO PARALLAX*/
+/* SECÇÕES DE PÁGINA, ANIMAÇÃO DE ENTRADA E BANNER HERO COM PARALLAX */
+
+/* Secção principal de cada página com animação suave de entrada */
 .page-section {
   display: none;
   padding-bottom: 4rem;
   animation: fadeInPage 0.3s ease-out;
 }
 
+/* Torna visível a secção ativa da página */
 .page-section.active-page {
   display: block;
 }
 
+/* Keyframes da animação de entrada */
 @keyframes fadeInPage {
   from {
     opacity: 0;
@@ -233,7 +267,7 @@ img {
   }
 }
 
-/*Efeito Visual Parallax */
+/* Banner principal da página inicial com imagem de fundo fixa e gradiente escuro */
 .hero-parallax {
   position: relative;
   background-image:
@@ -245,11 +279,12 @@ img {
     url("https://images.unsplash.com/photo-1518604666860-9ed391f76460?auto=format&fit=crop&w=1600&q=80");
   background-size: cover;
   background-position: center;
-  background-attachment: fixed; /* Efeito Parallax clássico */
+  background-attachment: fixed; /* Fixa a imagem ao viewport criando efeito parallax ao fazer scroll */
   padding: 5rem 0 4.5rem;
   border-bottom: 1px solid var(--border-color);
 }
 
+/* Grelha de 2 colunas no Hero: texto principal + cartão de pré-visualização */
 .hero-grid {
   display: grid;
   grid-template-columns: 1.2fr 0.8fr;
@@ -257,6 +292,7 @@ img {
   align-items: center;
 }
 
+/* Etiqueta arredondada usada para destaques e categorias */
 .badge-pill {
   display: inline-flex;
   align-items: center;
@@ -271,6 +307,7 @@ img {
   margin-bottom: 1.1rem;
 }
 
+/* Título principal do Hero */
 .hero-title {
   font-size: 2.9rem;
   line-height: 1.12;
@@ -278,10 +315,12 @@ img {
   color: #ffffff;
 }
 
+/* Palavras destacadas a verde dentro do título principal */
 .hero-title span {
   color: var(--accent-green);
 }
 
+/* Texto descritivo abaixo do título Hero */
 .hero-description {
   font-size: 1.08rem;
   color: var(--text-muted);
@@ -289,6 +328,7 @@ img {
   max-width: 620px;
 }
 
+/* Lista de vantagens do Hero organizada em grelha de 2 colunas */
 .hero-feature-list {
   list-style: none;
   padding: 0;
@@ -298,6 +338,7 @@ img {
   gap: 0.65rem;
 }
 
+/* Cada item da lista de vantagens */
 .hero-feature-list li {
   display: flex;
   align-items: center;
@@ -306,6 +347,7 @@ img {
   color: #cbd5e1;
 }
 
+/* Pseudo-elemento que desenha o círculo verde com visto (✔) antes de cada item */
 .hero-feature-list li::before {
   content: "✔";
   display: inline-flex;
@@ -320,12 +362,14 @@ img {
   font-weight: bold;
 }
 
+/* Contentor flexível para agrupar botões lado a lado com quebra de linha automática */
 .btn-group {
   display: flex;
   flex-wrap: wrap;
   gap: 0.85rem;
 }
 
+/* Estilo base partilhado por todos os botões e links estilizados como botão */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -341,36 +385,41 @@ img {
   font-family: inherit;
 }
 
+/* Botão primário em verde destaque para ações principais */
 .btn-primary {
   background-color: var(--accent-green);
   color: #06130b;
   box-shadow: 0 4px 15px rgba(46, 204, 113, 0.25);
 }
 
+/* Estado hover do botão primário */
 .btn-primary:hover {
   background-color: #40d47e;
   color: #06130b;
   transform: translateY(-2px);
 }
 
+/* Botão secundário escuro com borda subtil */
 .btn-secondary {
   background-color: var(--bg-card);
   color: var(--text-main);
   border-color: var(--border-color);
 }
 
+/* Estado hover do botão secundário */
 .btn-secondary:hover {
   background-color: var(--bg-card-hover);
   border-color: var(--text-muted);
   color: var(--text-main);
 }
 
+/* Variante compacta para botões mais pequenos */
 .btn-sm {
   padding: 0.45rem 0.85rem;
   font-size: 0.84rem;
 }
 
-/* Cartão de pré-visualização rápida no Hero */
+/* Cartão de pré-visualização rápida apresentado na coluna direita do Hero */
 .hero-preview-card {
   background-color: rgba(25, 35, 45, 0.92);
   border: 1px solid var(--border-color);
@@ -379,6 +428,7 @@ img {
   box-shadow: var(--shadow-card);
 }
 
+/* Pilha vertical dos jogos demonstrativos no cartão Hero */
 .mini-bracket-demo {
   display: flex;
   flex-direction: column;
@@ -386,6 +436,7 @@ img {
   margin-top: 1rem;
 }
 
+/* Cartão de cada jogo ilustrativo com faixa colorida à esquerda */
 .mini-match {
   background-color: var(--bg-secondary);
   border: 1px solid var(--border-color);
@@ -398,6 +449,7 @@ img {
   font-size: 0.9rem;
 }
 
+/* Etiqueta central de resultado dentro de .mini-match */
 .mini-score {
   background-color: var(--bg-card);
   padding: 0.2rem 0.55rem;
@@ -406,7 +458,9 @@ img {
   color: var(--accent-green);
 }
 
-/*4. SECÇÕES GERAIS, GRELHAS E CARTÕES*/
+/* SECÇÕES GERAIS, BARRA DE ESTATÍSTICAS E CARTÕES DE MODELOS RÁPIDOS */
+
+/* Cabeçalho padrão de secção com título à esquerda e ação opcional à direita */
 .section-header {
   margin: 3rem 0 1.75rem;
   display: flex;
@@ -416,17 +470,20 @@ img {
   gap: 1rem;
 }
 
+/* Título principal de cada secção */
 .section-title {
   font-size: 1.85rem;
   color: var(--text-main);
 }
 
+/* Subtítulo descritivo de cada secção */
 .section-subtitle {
   color: var(--text-muted);
   font-size: 0.96rem;
   margin-top: 0.25rem;
 }
 
+/* Grelha de 4 colunas para os cartões de estatísticas na página inicial */
 .stats-bar {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -434,6 +491,7 @@ img {
   margin-top: 2.5rem;
 }
 
+/* Cartão individual de estatística */
 .stat-card {
   background-color: var(--bg-secondary);
   border: 1px solid var(--border-color);
@@ -443,11 +501,13 @@ img {
   transition: var(--transition-default);
 }
 
+/* Realce de borda e elevação ao passar o rato num cartão de estatística */
 .stat-card:hover {
   border-color: var(--accent-green);
   transform: translateY(-3px);
 }
 
+/* Valor numérico/principal em destaque no cartão de estatística */
 .stat-number {
   font-size: 2.1rem;
   font-weight: 700;
@@ -455,18 +515,21 @@ img {
   font-family: "Chakra Petch", sans-serif;
 }
 
+/* Rótulo descritivo abaixo do número */
 .stat-label {
   font-size: 0.88rem;
   color: var(--text-muted);
   margin-top: 0.25rem;
 }
 
+/* Grelha genérica de 3 colunas */
 .cards-grid-3 {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.5rem;
 }
 
+/* Cartão de modelo rápido galeria com alinhamento vertical entre texto e botão */
 .preset-card {
   background-color: var(--bg-secondary);
   border: 1px solid var(--border-color);
@@ -478,12 +541,14 @@ img {
   transition: var(--transition-default);
 }
 
+/* Efeito interativo de destaque ao passar o rato num cartão */
 .preset-card:hover {
   border-color: var(--accent-green);
   transform: translateY(-4px);
   box-shadow: var(--shadow-card);
 }
 
+/* Etiqueta superior de categoria nos cartões de modelos rápidos */
 .preset-tag {
   display: inline-block;
   font-size: 0.76rem;
@@ -495,6 +560,7 @@ img {
   width: fit-content;
 }
 
+/* Cores específicas por tipo de competição: Eliminatória (vermelho), Liga (azul), Multi-Fase (turquesa) */
 .tag-knockout {
   background: rgba(224, 82, 70, 0.18);
   color: #f87171;
@@ -508,7 +574,9 @@ img {
   color: #2dd4bf;
 }
 
-/*5. CRIADOR DE TORNEIOS E LIGAS*/
+/* CRIADOR DE TORNEIOS, PAINÉIS DE CONFIGURAÇÃO E FORMULÁRIOS */
+
+/* Contentor vertical da página torneios.html */
 .creator-wrapper {
   margin-top: 2rem;
   display: grid;
@@ -516,6 +584,7 @@ img {
   gap: 2rem;
 }
 
+/* Painel modular reutilizado em formulários, simulador, marcador, mapa e contactos */
 .config-panel {
   background-color: var(--bg-secondary);
   border: 1px solid var(--border-color);
@@ -524,6 +593,7 @@ img {
   box-shadow: var(--shadow-card);
 }
 
+/* Faixa superior do painel com linha de destaque verde */
 .config-panel-header {
   background-color: #16202a;
   padding: 1.25rem 1.75rem;
@@ -535,11 +605,12 @@ img {
   gap: 1rem;
 }
 
+/* Espaçamento interno do corpo do painel */
 .config-panel-body {
   padding: 1.75rem;
 }
 
-/* Seletores Visuais (Tournament Bracket, Leaderboard, Scoresheet) */
+/* Grelha de 3 colunas para os cartões visuais de escolha do tipo de torneio */
 .board-type-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -547,6 +618,7 @@ img {
   margin-bottom: 2rem;
 }
 
+/* Cartão selecionável de formato */
 .board-card {
   background-color: var(--bg-card);
   border: 2px solid var(--border-color);
@@ -559,11 +631,13 @@ img {
   flex-direction: column;
 }
 
+/* Efeito hover nos cartões de formato */
 .board-card:hover {
   border-color: #475569;
   transform: translateY(-2px);
 }
 
+/* Estados selecionados com borda e halo colorido correspondentes a cada formato */
 .board-card.selected-bracket {
   border-color: var(--accent-red);
   box-shadow: 0 0 0 3px rgba(224, 82, 70, 0.2);
@@ -579,6 +653,7 @@ img {
   box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.2);
 }
 
+/* Indicador circular no canto superior direito do cartão */
 .board-check-badge {
   position: absolute;
   top: 10px;
@@ -597,12 +672,14 @@ img {
   transition: var(--transition-default);
 }
 
+/* Quando o cartão está ativo, o círculo fica verde e mostra o visto */
 .board-card.active .board-check-badge {
   background-color: var(--accent-green);
   border-color: var(--accent-green);
   color: #06130b;
 }
 
+/* Área superior do cartão que centra a ilustração SVG do formato */
 .board-graphic {
   height: 125px;
   padding: 1.1rem;
@@ -613,6 +690,7 @@ img {
   border-bottom: 1px solid var(--border-color);
 }
 
+/* Área inferior do cartão com título e breve explicação */
 .board-info {
   padding: 1.15rem;
 }
@@ -627,7 +705,7 @@ img {
   color: var(--text-muted);
 }
 
-/* Formulário estilo Score7 */
+/* Grelhas de formulário com 2 e 3 colunas iguais */
 .form-grid-2 {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -642,18 +720,21 @@ img {
   margin-bottom: 1.5rem;
 }
 
+/* Agrupamento vertical de label + campo de entrada */
 .form-group {
   display: flex;
   flex-direction: column;
   gap: 0.45rem;
 }
 
+/* Etiqueta descritiva dos campos de formulário */
 .form-label {
   font-size: 0.88rem;
   font-weight: 600;
   color: #cbd5e1;
 }
 
+/* Estilo uniforme para inputs, selects e textareas */
 .form-control {
   background-color: var(--bg-input);
   border: 1px solid var(--border-color);
@@ -666,19 +747,21 @@ img {
   width: 100%;
 }
 
+/* Destaque verde e halo suave quando o utilizador foca um campo */
 .form-control:focus {
   outline: none;
   border-color: var(--accent-green);
   box-shadow: 0 0 0 3px var(--accent-green-glow);
 }
 
-/* Stepper de número de participantes*/
+/* Controlo Stepper para escolher o número de participantes */
 .stepper-control {
   display: flex;
   align-items: center;
   gap: 0.5rem;
 }
 
+/* Botões quadrados + e - do stepper */
 .stepper-btn {
   width: 42px;
   height: 42px;
@@ -697,13 +780,14 @@ img {
   color: var(--accent-green);
 }
 
+/* Campo central numérico do stepper */
 .stepper-input {
   text-align: center;
   font-weight: 700;
   font-size: 1.05rem;
 }
 
-/* Radio & Checkbox groups estilizados */
+/* Linha flexível para agrupar opções de radio buttons ou checkboxes */
 .options-row {
   display: flex;
   flex-wrap: wrap;
@@ -711,6 +795,7 @@ img {
   padding: 0.65rem 0;
 }
 
+/* Caixa clicável em torno de cada checkbox ou radio button */
 .check-label {
   display: inline-flex;
   align-items: center;
@@ -729,6 +814,7 @@ img {
   border-color: var(--accent-green);
 }
 
+/* Cor verde nativa nos controlos checkbox/radio */
 .check-label input {
   accent-color: var(--accent-green);
   width: 16px;
@@ -736,7 +822,7 @@ img {
   cursor: pointer;
 }
 
-/* Lista de personalização das Equipas/Jogadores */
+/* Grelha auto-ajustável com scroll interno para editar nomes e cores dos participantes */
 .participants-editor-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
@@ -747,6 +833,7 @@ img {
   padding: 0.25rem;
 }
 
+/* Linha individual de edição de um participante */
 .participant-input-row {
   display: flex;
   align-items: center;
@@ -757,6 +844,7 @@ img {
   padding: 0.4rem 0.65rem;
 }
 
+/* Etiqueta de cabeça de série  */
 .seed-badge {
   font-size: 0.75rem;
   font-weight: 700;
@@ -764,6 +852,7 @@ img {
   min-width: 24px;
 }
 
+/* Seletor nativo de cor para o emblema da equipa */
 .color-dot-picker {
   width: 24px;
   height: 24px;
@@ -773,6 +862,7 @@ img {
   padding: 0;
 }
 
+/* Campo de texto inline para renomear a equipa */
 .participant-name-input {
   background: transparent;
   border: none;
@@ -786,7 +876,9 @@ img {
   border-bottom: 1px solid var(--accent-green);
 }
 
-/* ÁREA DE VISUALIZAÇÃO DO TORNEIO: SORTEIO (BRACKET) E LIGA*/
+/* ÁREA INTERATIVA DO TORNEIO: VISÃO GERAL, BRACKET E TABELA DE LIGA */
+
+/* Contentor principal do quadro ativo do campeonato */
 .tournament-workspace {
   background-color: var(--bg-secondary);
   border: 1px solid var(--border-color);
@@ -795,6 +887,7 @@ img {
   box-shadow: var(--shadow-card);
 }
 
+/* Barra horizontal com 4 métricas calculadas em tempo real */
 .workspace-overview-bar {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -806,6 +899,7 @@ img {
   border: 1px solid var(--border-color);
 }
 
+/* Bloco individual de métrica separado por linha vertical à direita */
 .overview-metric {
   display: flex;
   flex-direction: column;
@@ -814,10 +908,12 @@ img {
   border-right: 1px solid var(--border-color);
 }
 
+/* Remove a linha separadora na última métrica */
 .overview-metric:last-child {
   border-right: none;
 }
 
+/* Título pequeno em maiúsculas de cada métrica */
 .overview-metric span.label {
   font-size: 0.78rem;
   color: var(--text-muted);
@@ -825,12 +921,14 @@ img {
   letter-spacing: 0.04em;
 }
 
+/* Valor principal de cada métrica */
 .overview-metric strong.value {
   font-size: 1.25rem;
   color: var(--text-main);
   font-family: "Chakra Petch", sans-serif;
 }
 
+/* Faixa de celebração exibida quando o campeonato tem um campeão definido */
 .champion-banner {
   background: linear-gradient(
     90deg,
@@ -848,12 +946,15 @@ img {
   gap: 1rem;
 }
 
-/* BRACKET ELIMINATÓRIAS */
+/* ÁRVORE DE ELIMINATÓRIAS (KNOCKOUT BRACKET) */
+
+/* Contentor com scroll horizontal para suportar chaves grandes em ecrãs pequenos */
 .bracket-scroll-container {
   overflow-x: auto;
   padding: 1rem 0.5rem 1.5rem;
 }
 
+/* Estrutura flexível horizontal que dispõe as rondas lado a lado */
 .bracket-tree {
   display: flex;
   gap: 2.5rem;
@@ -861,6 +962,7 @@ img {
   align-items: stretch;
 }
 
+/* Coluna individual de cada ronda */
 .bracket-round {
   flex: 1;
   display: flex;
@@ -868,6 +970,7 @@ img {
   min-width: 230px;
 }
 
+/* Cabeçalho com o nome da fase no topo de cada coluna da árvore */
 .round-header {
   text-align: center;
   background-color: var(--bg-card);
@@ -881,6 +984,7 @@ img {
   margin-bottom: 1rem;
 }
 
+/* Distribui os cartões de jogo verticalmente criando o efeito visual de árvore */
 .round-matches {
   flex: 1;
   display: flex;
@@ -889,6 +993,7 @@ img {
   gap: 1rem;
 }
 
+/* Cartão de cada jogo individual na árvore */
 .match-card {
   background-color: var(--bg-card);
   border: 1px solid var(--border-color);
@@ -903,10 +1008,12 @@ img {
   border-color: #475569;
 }
 
+/* Borda esverdeada quando a partida já tem vencedor definido */
 .match-card.match-completed {
   border-color: rgba(46, 204, 113, 0.45);
 }
 
+/* Barra superior do jogo */
 .match-header {
   background-color: rgba(11, 16, 21, 0.55);
   padding: 0.35rem 0.75rem;
@@ -917,6 +1024,7 @@ img {
   border-bottom: 1px solid var(--border-color);
 }
 
+/* Linha de cada participante dentro do cartão de jogo */
 .match-slot {
   display: flex;
   align-items: center;
@@ -931,12 +1039,14 @@ img {
   border-bottom: none;
 }
 
+/* Destaque visual verde na linha da equipa vencedora */
 .match-slot.winner-slot {
   background-color: rgba(46, 204, 113, 0.14);
   font-weight: 700;
   color: #ffffff;
 }
 
+/* Área clicável com a cor e o nome da equipa */
 .slot-team-info {
   display: flex;
   align-items: center;
@@ -950,6 +1060,7 @@ img {
   color: var(--accent-green);
 }
 
+/* Barra vertical colorida que identifica visualmente cada equipa */
 .team-color-pill {
   width: 10px;
   height: 18px;
@@ -957,6 +1068,7 @@ img {
   flex-shrink: 0;
 }
 
+/* Nome da equipa com corte por reticências caso seja muito comprido */
 .slot-name {
   font-size: 0.88rem;
   white-space: nowrap;
@@ -964,6 +1076,7 @@ img {
   text-overflow: ellipsis;
 }
 
+/* Caixa numérica compacta para introduzir golos/pontos/sets */
 .slot-score-input {
   width: 48px;
   padding: 0.28rem 0.35rem;
@@ -981,6 +1094,7 @@ img {
   border-color: var(--accent-green);
 }
 
+/* Barra opcional de ações no rodapé de um jogo */
 .match-actions {
   padding: 0.4rem 0.75rem;
   background-color: rgba(11, 16, 21, 0.35);
@@ -989,7 +1103,9 @@ img {
   gap: 0.4rem;
 }
 
-/* TABELA DE CLASSIFICAÇÃO DE LIGA E CALENDÁRIO DE JOGOS */
+/* TABELA CLASSIFICATIVA DE LIGA E CALENDÁRIO DE JOGOS */
+
+/* Layout de 2 colunas na Liga: Tabela à esquerda e Lista de Jogos à direita */
 .league-layout {
   display: grid;
   grid-template-columns: 1.35fr 1fr;
@@ -997,12 +1113,14 @@ img {
   align-items: start;
 }
 
+/* Contentor com scroll horizontal para tabelas em ecrãs estreitos */
 .table-responsive {
   overflow-x: auto;
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
 }
 
+/* Tabela classificativa */
 .standings-table {
   width: 100%;
   border-collapse: collapse;
@@ -1010,6 +1128,7 @@ img {
   text-align: left;
 }
 
+/* Células de cabeçalho da tabela */
 .standings-table th {
   background-color: var(--bg-card);
   color: var(--text-muted);
@@ -1019,19 +1138,23 @@ img {
   border-bottom: 1px solid var(--border-color);
 }
 
+/* Células de dados da tabela */
 .standings-table td {
   padding: 0.75rem 0.85rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
 
+/* Realce subtil da linha ao passar o rato */
 .standings-table tbody tr:hover {
   background-color: rgba(255, 255, 255, 0.03);
 }
 
+/* Faixa verde lateral para destacar o líder da liga ou os 2 apurados de cada grupo */
 .standings-table tbody tr.top-qualified {
   border-left: 3px solid var(--accent-green);
 }
 
+/* Círculo numerado da posição na tabela*/
 .pos-badge {
   display: inline-flex;
   align-items: center;
@@ -1044,11 +1167,13 @@ img {
   font-weight: 700;
 }
 
+/* Cor verde destaque para o 1º lugar */
 .pos-1 {
   background-color: var(--accent-green);
   color: #051209;
 }
 
+/* Lista vertical com scroll para todas as partidas da Liga */
 .fixtures-list {
   display: flex;
   flex-direction: column;
@@ -1058,6 +1183,7 @@ img {
   padding-right: 0.35rem;
 }
 
+/* Linha de uma partida no calendário */
 .fixture-row {
   background-color: var(--bg-card);
   border: 1px solid var(--border-color);
@@ -1070,6 +1196,7 @@ img {
   font-size: 0.86rem;
 }
 
+/* Alinhamento dos nomes das equipas em direção ao marcador central */
 .fixture-team-home {
   text-align: right;
   font-weight: 500;
@@ -1080,13 +1207,16 @@ img {
   font-weight: 500;
 }
 
+/* Agrupamento dos 2 campos numéricos e separador */
 .fixture-scores {
   display: flex;
   align-items: center;
   gap: 0.35rem;
 }
 
-/*7. PÁGINA EQUIPAS & SIMULADOR DE INSCRIÇÃO/PRÉMIOS*/
+/* PÁGINA EQUIPAS & DIRETÓRIO DE PARTICIPANTES */
+
+/* Grelha responsiva de cartões de equipas/jogadores registados no torneio */
 .directory-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -1094,6 +1224,7 @@ img {
   margin-top: 1.5rem;
 }
 
+/* Cartão individual de participante no diretório */
 .roster-card {
   background-color: var(--bg-secondary);
   border: 1px solid var(--border-color);
@@ -1107,7 +1238,9 @@ img {
   transform: translateY(-3px);
 }
 
-/*8. PÁGINA MULTIMÉDIA & IFRAME MAPA*/
+/* PÁGINA MULTIMÉDIA, MAPA IFRAME E FORMULÁRIO DE CONTACTOS */
+
+/* Grelha de 2 colunas usada na página Multimédia */
 .media-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1115,11 +1248,13 @@ img {
   align-items: center;
 }
 
+/* Contentor centrado de largura controlada para o formulário da página Contactos */
 .contact-form-wrapper {
   max-width: 760px;
   margin: 0 auto;
 }
 
+/* Moldura estilizada que envolve o iframe do mapa OpenStreetMap */
 .map-iframe-wrapper {
   border-radius: var(--radius-md);
   overflow: hidden;
@@ -1128,13 +1263,16 @@ img {
   background-color: var(--bg-card);
 }
 
+/* Garante que o iframe ocupa 100% da moldura sem bordas nativas */
 .map-iframe-wrapper iframe {
   width: 100%;
   height: 100%;
   border: 0;
 }
 
-/*9. NOTIFICAÇÃO TOAST PERSONALIZADA E RODAPÉ*/
+/* NOTIFICAÇÃO TOAST FLUTUANTE E RODAPÉ DO WEBSITE */
+
+/* Caixa de notificação temporária fixa no canto inferior direito */
 .toast-notification {
   position: fixed;
   bottom: 24px;
@@ -1156,6 +1294,7 @@ img {
   animation: fadeInPage 0.25s ease-out;
 }
 
+/* Rodapé fixado ao fundo da página */
 .site-footer {
   margin-top: auto;
   background-color: #080c10;
@@ -1165,7 +1304,9 @@ img {
   color: var(--text-muted);
 }
 
-/*10. MEDIA QUERIES*/
+/* MEDIA QUERIES (RESPONSIVIDADE PARA TABLETS E TELEMÓVEIS) */
+
+/* Tablet/Ecrãs médios: empilha grelhas de 2 e 3 colunas para 1 coluna */
 @media (max-width: 992px) {
   .hero-grid,
   .league-layout,
@@ -1175,19 +1316,21 @@ img {
     grid-template-columns: 1fr;
   }
 
+  /* Reduz barras de 4 métricas para 2 colunas por linha */
   .stats-bar,
   .workspace-overview-bar {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
+/* Mobile: ativa botão Hamburger, menu lateral deslizante e ajustes tipográficos */
 @media (max-width: 768px) {
-  /* Mostra o botão Hamburger em ecrãs mais pequenos */
+  /* Torna o botão Hamburger visível em ecrãs pequenos */
   .hamburger-btn {
     display: flex;
   }
 
-  /* Altera o comportamento do menu de navegação em mobile */
+  /* Converte o menu horizontal num painel deslizante de ecrã inteiro oculto à esquerda */
   .nav-menu {
     position: fixed;
     top: 70px;
@@ -1204,10 +1347,12 @@ img {
     overflow-y: auto;
   }
 
+  /* Classe adicionada para deslizar o menu para dentro do ecrã */
   .nav-menu.active-mobile-menu {
     left: 0;
   }
 
+  /* Links do menu mobile ocupam a largura toda para facilitar o toque */
   .nav-link {
     font-size: 1.05rem;
     padding: 0.85rem 1rem;
@@ -1220,18 +1365,21 @@ img {
     justify-content: center;
   }
 
+  /* Reduz o tamanho do título Hero em telemóveis */
   .hero-title {
     font-size: 2.15rem;
   }
 
+  /* Empilha a lista de funcionalidades e as grelhas de formulário para 1 coluna */
   .hero-feature-list,
   .form-grid-2,
   .form-grid-3 {
     grid-template-columns: 1fr;
   }
 
+  /* Desativa background-attachment: fixed em mobile para evitar problemas de desempenho */
   .hero-parallax {
-    background-attachment: scroll; /* Melhora performance em ecrãs móveis */
+    background-attachment: scroll;
     padding: 3rem 0;
   }
 }

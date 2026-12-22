@@ -1,11 +1,4 @@
-/* ========================================================================
-   DEMONSTRAÇÃO DE VARIÁVEIS (const e let) E TIPOS DE DADOS EM JAVASCRIPT
-   - const: constantes cuja referência não muda
-   - let: variáveis cujo valor é atualizado ao longo da execução
-   - Tipos de dados utilizados: String, Number, Boolean, Array, Object
-   ======================================================================== */
-
-// Constante (Array de Strings) com cores vibrantes para os emblemas das equipas
+// palete de cores usadas para distinguir visualmente cada equipa
 const TEAM_COLORS = [
     "#2ecc71", "#3b82f6", "#f59e0b", "#ef4444",
     "#a855f7", "#14b8a6", "#ec4899", "#eab308",
@@ -13,7 +6,7 @@ const TEAM_COLORS = [
     "#10b981", "#d946ef", "#fb7185", "#38bdf8"
 ];
 
-// Constante (Array de Strings) com nomes sugeridos para equipas e jogadores
+// 16 nomes das equipas 
 const DEFAULT_TEAM_NAMES = [
     "Leões de Santarém", "Falcões do Tejo", "União Scalabis", "Académica Ribatejo",
     "Dragões do Vale", "Estrelas da Serra", "Atlético Planalto", "Guerreiros do Sul",
@@ -21,7 +14,7 @@ const DEFAULT_TEAM_NAMES = [
     "Titãs da Ribeira", "Águias de São Bento", "Cometas FC", "Fénix Desportiva"
 ];
 
-// Mapa de páginas para navegação multi-página
+// mapeamento entre identificadores curtos e os respetivos ficheiros HTML
 const PAGE_ROUTES = {
     inicio: "index.html",
     torneios: "torneios.html",
@@ -30,52 +23,56 @@ const PAGE_ROUTES = {
     contactos: "contactos.html"
 };
 
-// Chaves de armazenamento local para manter sincronização entre páginas
+// nomes das chaves usadas para guardar dados no localStorage do navegador
 const STORAGE_KEY_TOURNAMENT = "arenaflex_active_tournament";
 const STORAGE_KEY_TOTAL_CREATED = "arenaflex_total_created";
 
-// Variáveis com 'let' (Numbers, Booleans e Objects) para gerir o estado global
-let totalTournamentsCreated = 3; // Tipo: Number
-let isConfigCollapsed = false;   // Tipo: Boolean
-let quickScoreHome = 0;          // Tipo: Number (Contador página Multimédia)
-let quickScoreAway = 0;          // Tipo: Number
+// Variáveis globais mutáveis (let) para acompanhar contadores e estados da interface
+let totalTournamentsCreated = 3; // contador total de quadros criados (exibido na página inicial)
+let isConfigCollapsed = false;   // indica se o painel de configuração em torneios.html está recolhido
+let quickScoreHome = 0;          // pontuação atual da Equipa Casa no marcador rápido (multimedia.html)
+let quickScoreAway = 0;          // pontuação atual da Equipa Fora no marcador rápido (multimedia.html)
 
-// Objeto principal que guarda toda a configuração e estado do campeonato ativo
+// Objeto principal de estado que armazena toda a configuração, equipas e jogos do campeonato ativo
 let activeTournament = {
-    title: "Campeonato ArenaFlex 2026",      // String
-    modality: "Desporto Casual / Livre",     // String
-    boardType: "knockout",                   // String: 'knockout' | 'league' | 'multistage'
-    participantType: "Equipas",              // String: 'Equipas' | 'Jogadores'
-    participantCount: 8,                     // Number
-    scoreMode: "points",                     // String: 'points' | 'sets' | 'winonly'
-    scoreUnit: "Golos / Pts",                // String
-    ptsWin: 3,                               // Number
-    ptsDraw: 1,                              // Number
-    ptsLoss: 0,                              // Number
-    thirdPlaceMatch: true,                   // Boolean
-    doubleRoundRobin: false,                 // Boolean
-    notes: "Em caso de empate nas eliminatórias, clique na equipa que venceu no desempate.",
-    participants: [],                        // Array de Objetos { id, seed, name, color }
-    bracketRounds: [],                       // Array de Rondas para Eliminatórias
-    thirdPlaceGame: null,                    // Objeto do Jogo de 3º/4º lugar
-    leagueMatches: [],                       // Array de Jogos para Liga
-    groupsData: null                         // Objeto para Fase de Grupos + Playoff
+    title: "Campeonato ArenaFlex 2026",      // nome oficial do campeonato
+    modality: "Desporto Casual / Livre",     // modalidade ou tipo de jogo
+    boardType: "knockout",                   // formato escolhido (knockout league e multistage)
+    participantType: "Equipas",              // rótulo dos participantes (equipas e jogadores)
+    participantCount: 8,                     // quantidade de participantes no quadro
+    scoreMode: "points",                     // modo de pontuação (points, sets e winonly)
+    scoreUnit: "Golos / Pts",                // unidade exibida nas métricas (golos, sets)
+    ptsWin: 3,                               // pontos atribuídos por vitória na tabela classificativa
+    ptsDraw: 1,                              // pontos atribuídos por empate
+    ptsLoss: 0,                              // pontos atribuídos por derrota
+    thirdPlaceMatch: true,                   // ativa ou desativa jogo extra de 3º/4º lugar na eliminatória
+    doubleRoundRobin: false,                 // ativa jogos de ida e volta (2 voltas) na liga
+    notes: "Em caso de empate nas eliminatórias, clique na equipa que venceu no desempate.", // regulamento
+    participants: [],                        // lista de { id, seed, name, color }
+    bracketRounds: [],                       // rondas e jogos da árvore de eliminatórias
+    thirdPlaceGame: null,                    // dados do jogo de 3º/4º lugar
+    leagueMatches: [],                       // lista de jogos todos-contra-todos da liga
+    groupsData: null                         // equipas e jogos dos Grupos A e B no modo Multi-Fase
 };
 
-/* ========================================================================
-   PERSISTÊNCIA ENTRE PÁGINAS (localStorage)
-   ======================================================================== */
+/* PERSISTÊNCIA ENTRE PÁGINAS
+   Permite guardar o torneio ativo ao sair de torneios.html e carregá-lo
+   automaticamente em equipas.html, index.html ou ao regressar a torneios.html.*/
+
+// Guarda o objeto activeTournament (em JSON) e o contador totalTournamentsCreated no localStorage
 function saveStateToStorage() {
     try {
         localStorage.setItem(STORAGE_KEY_TOURNAMENT, JSON.stringify(activeTournament));
         localStorage.setItem(STORAGE_KEY_TOTAL_CREATED, String(totalTournamentsCreated));
     } catch (err) {
-        // Ignora silenciosamente se o navegador bloquear localStorage
+        // Ignora silenciosamente caso o navegador bloqueie o acesso ao localStorage
     }
 }
 
+// Lê o estado previamente guardado no localStorage; devolve true se encontrou um torneio válido
 function loadStateFromStorage() {
     try {
+        // Recupera o contador de torneios criados
         const savedTotal = localStorage.getItem(STORAGE_KEY_TOTAL_CREATED);
         if (savedTotal !== null) {
             const parsedTotal = parseInt(savedTotal, 10);
@@ -84,20 +81,23 @@ function loadStateFromStorage() {
             }
         }
 
+        // Recupera o objeto do campeonato ativo convertendo a string JSON de volta para Object
         const savedTourney = localStorage.getItem(STORAGE_KEY_TOURNAMENT);
         if (savedTourney) {
             const parsed = JSON.parse(savedTourney);
+            // Valida se existem participantes guardados antes de substituir o estado atual
             if (parsed && Array.isArray(parsed.participants) && parsed.participants.length > 0) {
                 activeTournament = parsed;
                 return true;
             }
         }
     } catch (err) {
-        // Ignora silenciosamente erros de leitura/JSON
+        // Ignora silenciosamente erros de leitura ou JSON corrompido
     }
     return false;
 }
 
+// Garante que existe uma lista inicial de 8 equipas caso o utilizador abra equipas.html diretamente
 function ensureDefaultTournamentInitialized() {
     if (activeTournament.participants.length === 0) {
         const defaultList = [];
@@ -115,9 +115,9 @@ function ensureDefaultTournamentInitialized() {
     }
 }
 
-/* ========================================================================
-   1. NAVEGAÇÃO ENTRE PÁGINAS E MENU HAMBURGER RESPONSIVO
-   ======================================================================== */
+/* NAVEGAÇÃO ENTRE PÁGINAS, MENU HAMBURGER E NOTIFICAÇÕES TOAST */
+
+// Redireciona o navegador para o ficheiro HTML correspondente à chave recebida
 function navigateToPage(pageId) {
     const targetUrl = PAGE_ROUTES[pageId];
     if (targetUrl) {
@@ -125,6 +125,7 @@ function navigateToPage(pageId) {
     }
 }
 
+// Abre ou fecha o menu de navegação móvel e anima o botão hamburger
 function toggleMobileMenu() {
     const navMenu = document.getElementById('navMenu');
     const hamburgerBtn = document.getElementById('hamburgerBtn');
@@ -134,17 +135,20 @@ function toggleMobileMenu() {
     }
 }
 
+// Mostra uma notificação flutuante temporária no canto inferior direito do ecrã
 function showToast(message, icon = "✅") {
     const toast = document.getElementById('toastNotification');
     const toastMsg = document.getElementById('toastMessage');
     const toastIcon = document.getElementById('toastIcon');
 
+    // Sai sem erro se a página atual não tiver o elemento toast
     if (!toast || !toastMsg || !toastIcon) return;
 
     toastMsg.textContent = message;
     toastIcon.textContent = icon;
     toast.style.display = 'flex';
 
+    // Reinicia o temporizador se já houver uma notificação visível
     if (window.toastTimer) {
         clearTimeout(window.toastTimer);
     }
@@ -153,11 +157,12 @@ function showToast(message, icon = "✅") {
     }, 3800);
 }
 
+// Alterna entre mostrar e esconder o corpo do painel de configuração
 function toggleConfigCollapse() {
     const body = document.getElementById('configPanelBody');
     if (!body) return;
 
-    isConfigCollapsed = !isConfigCollapsed; // Operador lógico NOT (!)
+    isConfigCollapsed = !isConfigCollapsed; // Inverte o valor booleano usando operador lógico NOT
 
     if (isConfigCollapsed === true) {
         body.style.display = 'none';
@@ -166,11 +171,12 @@ function toggleConfigCollapse() {
     }
 }
 
-// 2. CONFIGURADOR DO CAMPEONATO (Seletores Visuais, Stepper e Participantes)
+/* CONFIGURADOR DO CAMPEONATO  */
+
+// Seleciona o formato do campeonato e ajusta as regras de quantidade
 function selectBoardType(type) {
     activeTournament.boardType = type;
 
-    // Remove classes de seleção visual dos 3 cartões
     const cardKnockout = document.getElementById('cardType-knockout');
     const cardLeague = document.getElementById('cardType-league');
     const cardMultistage = document.getElementById('cardType-multistage');
@@ -179,35 +185,40 @@ function selectBoardType(type) {
 
     if (!cardKnockout || !cardLeague || !cardMultistage || !countInput || !hintText) return;
 
+    // Limpa as classes de seleção visual dos 3 cartões antes de ativar o escolhido
     cardKnockout.className = 'board-card';
     cardLeague.className = 'board-card';
     cardMultistage.className = 'board-card';
 
     let currentCount = parseInt(countInput.value, 10);
 
-    // Estrutura condicional if...else if...else com operadores de comparação
+    // Aplica o destaque visual e valida o número de participantes permitido para cada formato
     if (type === 'knockout') {
         cardKnockout.classList.add('selected-bracket', 'active');
         hintText.textContent = "(Eliminatória: 4, 8 ou 16)";
-        // Garante que o número de participantes é 4, 8 ou 16 para árvore perfeita
+        // Árvores eliminatórias perfeitas exigem potências de 2
         if (currentCount !== 4 && currentCount !== 8 && currentCount !== 16) {
             countInput.value = 8;
         }
     } else if (type === 'league') {
         cardLeague.classList.add('selected-league', 'active');
         hintText.textContent = "(Liga: 3 a 12 participantes)";
+        // Ligas todos-contra-todos suportam entre 3 e 12 participantes
         if (currentCount < 3 || currentCount > 12) {
             countInput.value = 6;
         }
     } else {
         cardMultistage.classList.add('selected-multistage', 'active');
         hintText.textContent = "(2 Grupos de 4 = 8 participantes)";
+        // Modo multi-fase usa sempre 8 participantes
         countInput.value = 8;
     }
 
+    // Atualiza a grelha de caixas de texto de nomes para refletir a quantidade certa
     syncParticipantEditorInputs();
 }
 
+// Aumenta ou diminui o número de participantes 
 function adjustParticipantCount(delta) {
     const type = activeTournament.boardType;
     const countInput = document.getElementById('participantCountInput');
@@ -216,18 +227,20 @@ function adjustParticipantCount(delta) {
     let currentVal = parseInt(countInput.value, 10);
 
     if (type === 'knockout') {
+        // Salta apenas entre os valores válidos
         const allowedBrackets = [4, 8, 16];
         let idx = allowedBrackets.indexOf(currentVal);
         if (idx === -1) {
-            idx = 1;
+            idx = 1; // Padrão: 8
         }
-        let nextIdx = idx + delta; // Operador aritmético (+)
+        let nextIdx = idx + delta; // Operador aritmético 
         if (nextIdx >= 0 && nextIdx < allowedBrackets.length) {
             countInput.value = allowedBrackets[nextIdx];
         } else {
             showToast("Nas eliminatórias diretas pode escolher 4, 8 ou 16 participantes.", "ℹ️");
         }
     } else if (type === 'league') {
+        // Incrementa ou decrementa de 1 em 1 dentro do intervalo
         let nextVal = currentVal + delta;
         if (nextVal >= 3 && nextVal <= 12) {
             countInput.value = nextVal;
@@ -235,6 +248,7 @@ function adjustParticipantCount(delta) {
             showToast("Na Liga de Pontos Corridos escolha entre 3 e 12 participantes.", "ℹ️");
         }
     } else {
+        // No modo Multi-Fase a quantidade é fixa em 8
         showToast("O modo Multi-Fase (Grupos A/B + Playoff) utiliza 8 participantes (2 grupos de 4).", "ℹ️");
         countInput.value = 8;
     }
@@ -242,10 +256,12 @@ function adjustParticipantCount(delta) {
     syncParticipantEditorInputs();
 }
 
+// Chamada ao alternar os radio buttons entre equipas e jogadores
 function handleParticipantTypeChange() {
     syncParticipantEditorInputs();
 }
 
+// Atualiza automaticamente o texto da unidade de score conforme o modo selecionado 
 function updateScoreLabels() {
     const modeSelect = document.getElementById('scoreModeSelect');
     const unitInput = document.getElementById('scoreUnitInput');
@@ -262,7 +278,7 @@ function updateScoreLabels() {
     }
 }
 
-// Sincroniza a lista de caixas de texto para editar os nomes das equipas/jogadores
+// Gera ou atualiza dinamicamente os campos de edição de nome e cor na grelha
 function syncParticipantEditorInputs(customParticipants) {
     const countEl = document.getElementById('participantCountInput');
     const grid = document.getElementById('participantsEditorGrid');
@@ -272,13 +288,14 @@ function syncParticipantEditorInputs(customParticipants) {
     const radios = document.getElementsByName('participantType');
     let pType = "Equipas";
 
+    // Identifica qual o radio button selecionado 
     for (let r = 0; r < radios.length; r++) {
         if (radios[r].checked) {
             pType = radios[r].value;
         }
     }
 
-    // Preserva nomes já editados pelo utilizador (ou usa lista fornecida ao restaurar estado)
+    // Guarda os nomes e cores já escritos pelo utilizador
     let savedList = [];
     if (Array.isArray(customParticipants)) {
         savedList = customParticipants;
@@ -294,9 +311,11 @@ function syncParticipantEditorInputs(customParticipants) {
         }
     }
 
+    // Limpa a grelha antes de gerar os novos campos
     grid.innerHTML = '';
 
     for (let i = 0; i < count; i++) {
+        // Define nome sugerido adaptado a Jogadores ou Equipas
         const defaultLabel = (pType === 'Jogadores')
             ? "Jogador #" + (i + 1) + " (" + DEFAULT_TEAM_NAMES[i].split(' ')[0] + ")"
             : DEFAULT_TEAM_NAMES[i];
@@ -315,6 +334,7 @@ function syncParticipantEditorInputs(customParticipants) {
     }
 }
 
+// Preenche todos os campos do formulário com os valores do torneio
 function populateFormFromActiveTournament() {
     const titleInput = document.getElementById('tourneyTitleInput');
     if (!titleInput) return;
@@ -331,16 +351,19 @@ function populateFormFromActiveTournament() {
     document.getElementById('doubleRoundCheck').checked = activeTournament.doubleRoundRobin;
     document.getElementById('tourneyNotesInput').value = activeTournament.notes || "";
 
+    // Seleciona o radio button correspondente ao tipo de participantes guardado
     const radios = document.getElementsByName('participantType');
     for (let r = 0; r < radios.length; r++) {
         radios[r].checked = (radios[r].value === activeTournament.participantType);
     }
 
+    // Seleciona o cartão visual do formato e repõe a lista exata de participantes guardados
     selectBoardType(activeTournament.boardType);
     document.getElementById('participantCountInput').value = activeTournament.participantCount;
     syncParticipantEditorInputs(activeTournament.participants);
 }
 
+// Baralha aleatoriamente a ordem das equipas/jogadores
 function shuffleParticipantInputs() {
     const grid = document.getElementById('participantsEditorGrid');
     if (!grid) return;
@@ -348,6 +371,7 @@ function shuffleParticipantInputs() {
     const nameInputs = Array.from(grid.querySelectorAll('.participant-name-input'));
     const colorInputs = Array.from(grid.querySelectorAll('.color-dot-picker'));
 
+    // Emparelha cada nome com a sua cor para que permaneçam juntos ao baralhar
     const combined = nameInputs.map(function (input, index) {
         return {
             name: input.value,
@@ -355,7 +379,7 @@ function shuffleParticipantInputs() {
         };
     });
 
-    // Algoritmo Fisher-Yates para baralhar o sorteio aleatoriamente
+    // troca cada posição com uma posição aleatória anterior
     for (let i = combined.length - 1; i > 0; i--) {
         const randomIndex = Math.floor(Math.random() * (i + 1));
         const temp = combined[i];
@@ -363,6 +387,7 @@ function shuffleParticipantInputs() {
         combined[randomIndex] = temp;
     }
 
+    // Escreve a nova ordem baralhada de volta nos inputs do formulário
     for (let j = 0; j < combined.length; j++) {
         nameInputs[j].value = combined[j].name;
         colorInputs[j].value = combined[j].color;
@@ -371,6 +396,7 @@ function shuffleParticipantInputs() {
     showToast("Posições do sorteio baralhadas aleatoriamente!", "🎲");
 }
 
+// Limpa nomes editados manualmente e repõe os nomes padrão sugeridos
 function resetDefaultParticipantNames() {
     const grid = document.getElementById('participantsEditorGrid');
     if (!grid) return;
@@ -380,9 +406,9 @@ function resetDefaultParticipantNames() {
     showToast("Nomes padrão repostos com sucesso.", "🔄");
 }
 
-/* ========================================================================
-   3. GERAÇÃO DO SORTEIO (BRACKET), LIGA OU MULTI-FASE
-   ======================================================================== */
+/* GERAÇÃO DO SORTEIO (BRACKET), LIGA OU MULTI-FASE */
+
+// Lê todas as opções do formulário, valida, constrói a competição e desenha o quadro
 function generateCompetitionFromForm(isUserAction = true) {
     const titleEl = document.getElementById('tourneyTitleInput');
     if (!titleEl) return;
@@ -390,14 +416,14 @@ function generateCompetitionFromForm(isUserAction = true) {
     const titleVal = titleEl.value.trim();
     const modalityVal = document.getElementById('customModalityInput').value.trim();
 
-    // Validação com operadores lógicos e if...else
+    // Validação do título
     if (titleVal === "" || titleVal.length < 3) {
         showToast("Por favor, indique um título válido para o campeonato (mín. 3 letras).", "⚠️");
         titleEl.focus();
         return;
     }
 
-    // Recolhe os participantes personalizados
+    // Recolhe todos os participantes personalizados do formulario
     const nameInputs = document.querySelectorAll('.participant-name-input');
     const colorInputs = document.querySelectorAll('.color-dot-picker');
     const participantsList = [];
@@ -415,6 +441,7 @@ function generateCompetitionFromForm(isUserAction = true) {
         });
     }
 
+    // Obtém o tipo de participante selecionado nos radio buttons
     const radios = document.getElementsByName('participantType');
     let selectedPType = "Equipas";
     for (let r = 0; r < radios.length; r++) {
@@ -423,11 +450,12 @@ function generateCompetitionFromForm(isUserAction = true) {
         }
     }
 
+    // Converte as pontuações de Vitória/Empate/Derrota garantindo valores numéricos válidos 
     const parsedWin = parseInt(document.getElementById('ptsWinInput').value, 10);
     const parsedDraw = parseInt(document.getElementById('ptsDrawInput').value, 10);
     const parsedLoss = parseInt(document.getElementById('ptsLossInput').value, 10);
 
-    // Atualiza o objeto principal activeTournament
+    // Atualiza todas as propriedades do objeto global activeTournament
     activeTournament.title = titleVal;
     activeTournament.modality = modalityVal !== "" ? modalityVal : "Desporto Livre";
     activeTournament.participantType = selectedPType;
@@ -442,7 +470,7 @@ function generateCompetitionFromForm(isUserAction = true) {
     activeTournament.notes = document.getElementById('tourneyNotesInput').value.trim();
     activeTournament.participants = participantsList;
 
-    // Constrói a estrutura de jogos conforme o formato escolhido
+    // Constrói a estrutura interna de jogos adequada ao formato escolhido
     if (activeTournament.boardType === 'knockout') {
         buildKnockoutBracketStructure(participantsList);
     } else if (activeTournament.boardType === 'league') {
@@ -451,20 +479,23 @@ function generateCompetitionFromForm(isUserAction = true) {
         buildMultistageStructure(participantsList);
     }
 
+    // Incrementa o contador global apenas quando o utilizador cria explicitamente um novo quadro
     if (isUserAction) {
-        // Incrementa contador estatístico (Operador aritmético ++)
         totalTournamentsCreated++;
     }
 
+    // Atualiza o número na página inicial caso o elemento exista no DOM
     const statElem = document.getElementById('statTotalCreated');
     if (statElem) {
         statElem.textContent = totalTournamentsCreated;
     }
 
+    // Persiste no localStorage e atualiza a interface
     saveStateToStorage();
     renderActiveWorkspace();
     renderRosterDirectory();
 
+    // Mostra confirmação e desloca a página suavemente até ao quadro gerado
     if (isUserAction) {
         showToast("Quadro \"" + activeTournament.title + "\" gerado com sucesso!", "🏆");
         const workspace = document.getElementById('tournamentWorkspace');
@@ -474,18 +505,19 @@ function generateCompetitionFromForm(isUserAction = true) {
     }
 }
 
-/* ------------------------------------------------------------------------
-   CONSTRUÇÃO E LÓGICA DE ELIMINATÓRIAS (KNOCKOUT BRACKET)
-   ------------------------------------------------------------------------ */
+/* CONSTRUÇÃO E LÓGICA DE ELIMINATÓRIAS (KNOCKOUT BRACKET) */
+
+// Cria todas as rondas da árvore eliminatória 
 function buildKnockoutBracketStructure(participants) {
     const count = participants.length;
-    const totalRounds = Math.log2(count);
+    const totalRounds = Math.log2(count); // rondas
     const rounds = [];
 
+    // Dicionário de nomes oficiais conforme o número de equipas em prova nessa ronda
     const roundNamesByRemaining = {
-        16: "Oitavos-de-Final",
-        8: "Quartos-de-Final",
-        4: "Meias-Finais",
+        16: "Oitavos de Final",
+        8: "Quartos de Final",
+        4: "Meias Finais",
         2: "Grande Final"
     };
 
@@ -500,7 +532,7 @@ function buildKnockoutBracketStructure(participants) {
             let teamA = null;
             let teamB = null;
 
-            // Na primeira ronda (r === 0), coloca as equipas sorteadas
+            // Apenas a 1ª ronda (r === 0) começa preenchida; as seguintes recebem os vencedores automaticamente
             if (r === 0) {
                 teamA = participants[m * 2];
                 teamB = participants[m * 2 + 1];
@@ -525,12 +557,13 @@ function buildKnockoutBracketStructure(participants) {
             matches: matches
         });
 
+        // Em cada ronda seguinte o número de jogos cai para metade
         matchesInCurrentRound = matchesInCurrentRound / 2;
     }
 
     activeTournament.bracketRounds = rounds;
 
-    // Configura jogo de 3º e 4º lugar se houver pelo menos Meias-Finais (count >= 4)
+    // Cria o jogo do 3º e 4º lugar se a checkbox estiver marcada
     if (activeTournament.thirdPlaceMatch === true && count >= 4) {
         activeTournament.thirdPlaceGame = {
             id: "THIRD_PLACE",
@@ -546,7 +579,7 @@ function buildKnockoutBracketStructure(participants) {
     }
 }
 
-// Determina o vencedor de um jogo da árvore e passa-o automaticamente à fase seguinte!
+// Atualiza o resultado numérico de um jogo da eliminatória e promove automaticamente quem marcou mais
 function updateBracketMatchScore(roundIndex, matchIndex, slot, value) {
     const match = activeTournament.bracketRounds[roundIndex].matches[matchIndex];
     if (slot === 'A') {
@@ -558,14 +591,14 @@ function updateBracketMatchScore(roundIndex, matchIndex, slot, value) {
     const numA = parseInt(match.scoreA, 10);
     const numB = parseInt(match.scoreB, 10);
 
-    // Verifica se ambos os scores são números válidos e se existem ambas as equipas
+    // Só declara vencedor quando ambos os scores são números válidos e ambas as equipas já estão definidas
     if (!isNaN(numA) && !isNaN(numB) && match.teamA && match.teamB) {
         if (numA > numB) {
             match.winnerId = match.teamA.id;
         } else if (numB > numA) {
             match.winnerId = match.teamB.id;
         } else {
-            // Em caso de empate numérico nas eliminatórias, mantém sem vencedor até desempate ou clique
+            // Empate numérico numa eliminatória: aguarda desempate ou clique direto no vencedor
             match.winnerId = null;
         }
         propagateBracketWinner(roundIndex, matchIndex);
@@ -575,7 +608,7 @@ function updateBracketMatchScore(roundIndex, matchIndex, slot, value) {
     renderActiveWorkspace();
 }
 
-// Permite clicar diretamente numa equipa/jogador para o declarar vencedor e passar de fase
+// Permite clicar diretamente no nome de uma equipa/jogador para o declarar vencedor e fazê-lo avançar de ronda
 function selectBracketWinnerDirectly(roundIndex, matchIndex, side) {
     const match = activeTournament.bracketRounds[roundIndex].matches[matchIndex];
     if (!match.teamA || !match.teamB) {
@@ -585,6 +618,7 @@ function selectBracketWinnerDirectly(roundIndex, matchIndex, side) {
 
     if (side === 'A') {
         match.winnerId = match.teamA.id;
+        // Preenche 1-0 automaticamente se os campos estiverem vazios
         if (match.scoreA === "" && match.scoreB === "" && activeTournament.scoreMode !== 'winonly') {
             match.scoreA = 1;
             match.scoreB = 0;
@@ -604,7 +638,7 @@ function selectBracketWinnerDirectly(roundIndex, matchIndex, side) {
     showToast(winnerName + " avançou para a fase seguinte!", "✅");
 }
 
-// Propaga o vencedor para a ronda seguinte (e o vencido da meia-final para o 3º/4º lugar)
+// Função recursiva que coloca o vencedor na vaga certa da ronda seguinte
 function propagateBracketWinner(roundIndex, matchIndex) {
     const rounds = activeTournament.bracketRounds;
     const currentMatch = rounds[roundIndex].matches[matchIndex];
@@ -612,6 +646,7 @@ function propagateBracketWinner(roundIndex, matchIndex) {
     let winnerObj = null;
     let loserObj = null;
 
+    // Identifica os objetos do vencedor e do vencido da partida atual
     if (currentMatch.winnerId && currentMatch.teamA && currentMatch.teamB) {
         if (currentMatch.winnerId === currentMatch.teamA.id) {
             winnerObj = currentMatch.teamA;
@@ -622,11 +657,11 @@ function propagateBracketWinner(roundIndex, matchIndex) {
         }
     }
 
-    // Se existir uma ronda seguinte, coloca o vencedor na vaga correspondente
+    // Se existir uma ronda seguinte, calcula qual o jogo e vaga que recebe o vencedor
     const nextRoundIndex = roundIndex + 1;
     if (nextRoundIndex < rounds.length) {
-        const nextMatchIndex = Math.floor(matchIndex / 2);
-        const isFirstSlot = (matchIndex % 2 === 0); // Operador módulo (%)
+        const nextMatchIndex = Math.floor(matchIndex / 2); // Jogos 0 e 1 alimentam jogo 0; 2 e 3 alimentam jogo 1
+        const isFirstSlot = (matchIndex % 2 === 0);        // Índices pares vão para teamA, ímpares para teamB
         const nextMatch = rounds[nextRoundIndex].matches[nextMatchIndex];
 
         if (isFirstSlot) {
@@ -635,14 +670,14 @@ function propagateBracketWinner(roundIndex, matchIndex) {
             nextMatch.teamB = winnerObj;
         }
 
-        // Se mudarmos um vencedor anterior, limpa o resultado futuro para manter consistência
+        // Limpa resultados futuros dessa ramificação para evitar incoerências se um jogo anterior for alterado
         nextMatch.winnerId = null;
         nextMatch.scoreA = "";
         nextMatch.scoreB = "";
         propagateBracketWinner(nextRoundIndex, nextMatchIndex);
     }
 
-    // Se esta ronda for a Meia-Final (penúltima ronda) e houver jogo de 3º/4º lugar:
+    // Se esta for a Meia-Final e existir jogo de 3º/4º lugar, envia o vencido para lá
     if (roundIndex === rounds.length - 2 && activeTournament.thirdPlaceGame !== null) {
         if (matchIndex === 0) {
             activeTournament.thirdPlaceGame.teamA = loserObj;
@@ -652,6 +687,7 @@ function propagateBracketWinner(roundIndex, matchIndex) {
     }
 }
 
+// Atualiza o resultado numérico do jogo de disputa de 3º e 4º lugar
 function updateThirdPlaceScore(slot, val) {
     const game = activeTournament.thirdPlaceGame;
     if (!game) return;
@@ -678,6 +714,7 @@ function updateThirdPlaceScore(slot, val) {
     renderActiveWorkspace();
 }
 
+// Declara diretamente o vencedor do 3º lugar ao clicar no nome da equipa
 function selectThirdPlaceWinnerDirectly(side) {
     const game = activeTournament.thirdPlaceGame;
     if (!game || !game.teamA || !game.teamB) {
@@ -695,14 +732,14 @@ function selectThirdPlaceWinnerDirectly(side) {
     renderActiveWorkspace();
 }
 
-/* ------------------------------------------------------------------------
-   CONSTRUÇÃO E CÁLCULO DE LIGA (ROUND-ROBIN STANDINGS)
-   ------------------------------------------------------------------------ */
+/* CONSTRUÇÃO E CÁLCULO DE LIGA (ROUND-ROBIN / PONTOS CORRIDOS) */
+
+// Gera todos os confrontos todos-contra-todos
 function buildLeagueRoundRobinStructure(participants) {
     const matches = [];
     let matchCounter = 1;
 
-    // Gera todos os confrontos (Todos contra Todos)
+    // Ciclos aninhados para emparelhar cada participante com todos os restantes uma vez 
     for (let i = 0; i < participants.length; i++) {
         for (let j = i + 1; j < participants.length; j++) {
             matches.push({
@@ -717,7 +754,7 @@ function buildLeagueRoundRobinStructure(participants) {
         }
     }
 
-    // Se a opção "Ida e Volta (2 Voltas)" estiver ativa, adiciona os jogos inversos
+    // Se ida e volta estiver ativo, duplica os jogos invertendo Casa e Fora
     if (activeTournament.doubleRoundRobin === true) {
         const firstLegCount = matches.length;
         for (let k = 0; k < firstLegCount; k++) {
@@ -736,10 +773,11 @@ function buildLeagueRoundRobinStructure(participants) {
     activeTournament.leagueMatches = matches;
 }
 
-// Calcula a tabela classificativa em tempo real usando operadores aritméticos (+, -, *, /)
+// Calcula a tabela classificativa completa e ordena por critérios de desempate
 function computeStandingsForGroup(participantsSubset, matchesSubset) {
     const tableMap = {};
 
+    // Inicializa uma linha a zeros para cada participante no mapa indexado por ID
     for (let i = 0; i < participantsSubset.length; i++) {
         const p = participantsSubset[i];
         tableMap[p.id] = {
@@ -757,11 +795,13 @@ function computeStandingsForGroup(participantsSubset, matchesSubset) {
         };
     }
 
+    // Percorre todos os jogos concluídos e acumula estatísticas de Casa e Fora
     for (let m = 0; m < matchesSubset.length; m++) {
         const match = matchesSubset[m];
         const sH = parseInt(match.scoreHome, 10);
         const sA = parseInt(match.scoreAway, 10);
 
+        // Só contabiliza o jogo se ambos os campos tiverem números válidos
         if (!isNaN(sH) && !isNaN(sA)) {
             const rowH = tableMap[match.home.id];
             const rowA = tableMap[match.away.id];
@@ -791,16 +831,16 @@ function computeStandingsForGroup(participantsSubset, matchesSubset) {
 
     const standingsArray = Object.values(tableMap);
 
-    // Cálculo aritmético de Diferença de Golos/Pontos e Total de Pontos
+    // Calcula diferença de golos e total de pontos usando operadores aritméticos 
     for (let s = 0; s < standingsArray.length; s++) {
         const item = standingsArray[s];
-        item.diff = item.scored - item.conceded; // Subtração (-)
+        item.diff = item.scored - item.conceded;
         item.points = (item.wins * activeTournament.ptsWin) +
                       (item.draws * activeTournament.ptsDraw) +
-                      (item.losses * activeTournament.ptsLoss); // Multiplicação (*) e Adição (+)
+                      (item.losses * activeTournament.ptsLoss);
     }
 
-    // Ordena por: 1º Pontos, 2º Diferença de Score, 3º Golos Marcados
+    // 1º Pontos, 2º Diferença (+/-), 3º Golos/Pontos Marcados
     standingsArray.sort(function (a, b) {
         if (b.points !== a.points) return b.points - a.points;
         if (b.diff !== a.diff) return b.diff - a.diff;
@@ -810,6 +850,7 @@ function computeStandingsForGroup(participantsSubset, matchesSubset) {
     return standingsArray;
 }
 
+// Regista a alteração de resultado num jogo da Liga e redesenha a tabela classificativa
 function updateLeagueMatchScore(matchIndex, side, val) {
     const match = activeTournament.leagueMatches[matchIndex];
     if (!match) return;
@@ -823,13 +864,14 @@ function updateLeagueMatchScore(matchIndex, side, val) {
     renderActiveWorkspace();
 }
 
-/* ------------------------------------------------------------------------
-   CONSTRUÇÃO E LÓGICA MULTI-FASE (FASE DE GRUPOS A/B + PLAYOFF)
-   ------------------------------------------------------------------------ */
+/* CONSTRUÇÃO E LÓGICA MULTI-FASE (FASE DE GRUPOS A/B + PLAYOFF FINAL) */
+
+// Divide 8 participantes em Grupo A e Grupo B e prepara o Playoff (Meias-Finais + Final)
 function buildMultistageStructure(participants) {
     const groupA = participants.slice(0, 4);
     const groupB = participants.slice(4, 8);
 
+    // Função auxiliar que gera os 6 jogos todos-contra-todos dentro de um grupo de 4 equipas
     function createGroupFixtures(groupTeams, prefix) {
         const list = [];
         let c = 1;
@@ -855,7 +897,7 @@ function buildMultistageStructure(participants) {
         groupBMatches: createGroupFixtures(groupB, "GB")
     };
 
-    // Cria também o Playoff (Meias-Finais e Final) alimentado pelo Top 2 de cada grupo
+    // Estrutura de Playoff cruzado: 1º Grupo A vs 2º Grupo B e 1º Grupo B vs 2º Grupo A
     activeTournament.bracketRounds = [
         {
             roundIndex: 0,
@@ -876,6 +918,7 @@ function buildMultistageStructure(participants) {
     activeTournament.thirdPlaceGame = null;
 }
 
+// Atualiza um resultado da fase de grupos e recalcula automaticamente os 4 apurados das Meias-Finais
 function updateMultistageGroupScore(groupKey, matchIndex, side, val) {
     const matches = (groupKey === 'A')
         ? activeTournament.groupsData.groupAMatches
@@ -887,30 +930,30 @@ function updateMultistageGroupScore(groupKey, matchIndex, side, val) {
         matches[matchIndex].scoreAway = val;
     }
 
-    // Atualiza automaticamente os apurados para as Meias-Finais com base na classificação dos grupos!
+    // Recalcula as classificações de ambos os grupos e atualiza o cruzamento das Meias-Finais
     const standingsA = computeStandingsForGroup(activeTournament.groupsData.groupATeams, activeTournament.groupsData.groupAMatches);
     const standingsB = computeStandingsForGroup(activeTournament.groupsData.groupBTeams, activeTournament.groupsData.groupBMatches);
 
     const sf1 = activeTournament.bracketRounds[0].matches[0];
     const sf2 = activeTournament.bracketRounds[0].matches[1];
 
-    sf1.teamA = standingsA[0];
-    sf1.teamB = standingsB[1];
-    sf2.teamA = standingsB[0];
-    sf2.teamB = standingsA[1];
+    sf1.teamA = standingsA[0]; // 1º do Grupo A
+    sf1.teamB = standingsB[1]; // 2º do Grupo B
+    sf2.teamA = standingsB[0]; // 1º do Grupo B
+    sf2.teamB = standingsA[1]; // 2º do Grupo A
 
     saveStateToStorage();
     renderActiveWorkspace();
 }
 
-/* ========================================================================
-   4. RENDERIZAÇÃO DA VISÃO GERAL, SORTEIO (BRACKET) E TABELA DE LIGA
-   ======================================================================== */
+/* RENDERIZAÇÃO DA VISÃO GERAL, SORTEIO (BRACKET), LIGA E MULTI-FASE */
+
+// Atualiza cabeçalho, estatísticas gerais, banner de campeão e injeta o HTML do quadro ativo no DOM
 function renderActiveWorkspace() {
     const renderArea = document.getElementById('liveCompetitionRenderArea');
     if (!renderArea) return;
 
-    // Atualiza cabeçalho da competição
+    // Atualiza textos informativos do cabeçalho do torneio
     document.getElementById('liveTourneyTitle').textContent = activeTournament.title;
     document.getElementById('liveModalityLabel').textContent = activeTournament.modality + " • " + activeTournament.participantCount + " " + activeTournament.participantType;
     document.getElementById('metricTotalScoreLabel').textContent = "Total " + activeTournament.scoreUnit;
@@ -927,17 +970,18 @@ function renderActiveWorkspace() {
         ? activeTournament.notes
         : "Introduza os resultados nos campos numéricos ou clique no nome da equipa/jogador para avançar na fase!";
 
+    // Esconde o banner de campeão por defeito 
     const championBanner = document.getElementById('championBanner');
     championBanner.style.display = 'none';
 
-    // Variáveis para calcular as estatísticas da Visão Geral (Overview)
+    // Acumuladores das métricas da barra de visão geral
     let totalMatches = 0;
     let completedMatches = 0;
     let totalScoreSum = 0;
     let currentLeaderText = "Em disputa";
 
     if (activeTournament.boardType === 'knockout') {
-        // Contabiliza estatísticas da Eliminatória
+        // Percorre todas as rondas da eliminatória para somar jogos concluídos e pontuação total
         for (let r = 0; r < activeTournament.bracketRounds.length; r++) {
             const rMatches = activeTournament.bracketRounds[r].matches;
             for (let m = 0; m < rMatches.length; m++) {
@@ -954,6 +998,7 @@ function renderActiveWorkspace() {
             }
         }
 
+        // Contabiliza também o jogo de 3º e 4º lugar, se ativo
         if (activeTournament.thirdPlaceGame !== null) {
             totalMatches++;
             const tp = activeTournament.thirdPlaceGame;
@@ -967,7 +1012,7 @@ function renderActiveWorkspace() {
             }
         }
 
-        // Verifica se a Grande Final já tem vencedor
+        // Se a Grande Final já tiver vencedor, exibe o banner de campeão e vice-campeão
         const finalRound = activeTournament.bracketRounds[activeTournament.bracketRounds.length - 1];
         const finalMatch = finalRound.matches[0];
         if (finalMatch && finalMatch.winnerId !== null) {
@@ -983,6 +1028,7 @@ function renderActiveWorkspace() {
         renderArea.innerHTML = generateBracketTreeHTML();
 
     } else if (activeTournament.boardType === 'league') {
+        // Calcula tabela da liga e contabiliza jogos jogados e total de pontos/golos
         const standings = computeStandingsForGroup(activeTournament.participants, activeTournament.leagueMatches);
         totalMatches = activeTournament.leagueMatches.length;
 
@@ -996,6 +1042,7 @@ function renderActiveWorkspace() {
             }
         }
 
+        // Mostra o líder atual e consagra campeão quando todos os jogos da liga forem concluídos
         if (standings.length > 0 && completedMatches > 0) {
             currentLeaderText = "1º " + standings[0].name + " (" + standings[0].points + " pts)";
             if (completedMatches === totalMatches) {
@@ -1008,13 +1055,13 @@ function renderActiveWorkspace() {
         renderArea.innerHTML = generateLeagueViewHTML(standings);
 
     } else {
-        // Modo Multi-Fase (Grupos A/B + Playoff)
+        // calcula classificações dos Grupos A e B + estatísticas do Playoff
         const gData = activeTournament.groupsData;
         const standingsA = computeStandingsForGroup(gData.groupATeams, gData.groupAMatches);
         const standingsB = computeStandingsForGroup(gData.groupBTeams, gData.groupBMatches);
 
         const allGroupMatches = gData.groupAMatches.concat(gData.groupBMatches);
-        totalMatches = allGroupMatches.length + 3; // 12 jogos de grupo + 2 Meias + 1 Final
+        totalMatches = allGroupMatches.length + 3; // 12 jogos da fase de grupos + 2 Meias-Finais + 1 Final
 
         for (let i = 0; i < allGroupMatches.length; i++) {
             const gm = allGroupMatches[i];
@@ -1036,6 +1083,7 @@ function renderActiveWorkspace() {
             }
         }
 
+        // Verifica se a Final do Playoff já definiu o campeão do torneio misto
         const finalMatch = activeTournament.bracketRounds[1].matches[0];
         if (finalMatch && finalMatch.winnerId !== null) {
             const champ = (finalMatch.winnerId === finalMatch.teamA.id) ? finalMatch.teamA : finalMatch.teamB;
@@ -1050,18 +1098,20 @@ function renderActiveWorkspace() {
         renderArea.innerHTML = generateMultistageViewHTML(standingsA, standingsB);
     }
 
-    // Cálculos aritméticos para a barra de Visão Geral
+    // Calcula percentagem de progresso e média de golos/pontos por partida
     const completionPct = totalMatches > 0 ? Math.round((completedMatches / totalMatches) * 100) : 0;
     const avgPerMatch = completedMatches > 0 ? (totalScoreSum / completedMatches).toFixed(1) : "0.0";
 
+    // Atualiza os 4 indicadores da barra de visão geral no DOM
     document.getElementById('metricProgress').textContent = `${completionPct}% (${completedMatches}/${totalMatches} Jogos)`;
     document.getElementById('metricTotalScore').textContent = totalScoreSum;
     document.getElementById('metricAvgScore').textContent = avgPerMatch + " / jogo";
     document.getElementById('metricCurrentLeader').textContent = currentLeaderText;
 }
 
-// Gera o HTML da Árvore de Eliminatórias (Bracket)
+// Constrói e devolve a string HTML completa da Árvore de Eliminatórias
 function generateBracketTreeHTML() {
+    // No modo 'winonly' substitui os inputs numéricos por botões "Venceu"
     const hideScoreInputs = (activeTournament.scoreMode === 'winonly');
     let html = `<div class="bracket-scroll-container"><div class="bracket-tree">`;
 
@@ -1123,7 +1173,7 @@ function generateBracketTreeHTML() {
             `;
         }
 
-        // Se estivermos na coluna da Grande Final e existir jogo de 3º e 4º lugar, mostra-o abaixo da Final
+        // Na última coluna (Grande Final), acrescenta o cartão do jogo de 3º e 4º lugar logo abaixo
         if (r === activeTournament.bracketRounds.length - 1 && activeTournament.thirdPlaceGame !== null) {
             const tp = activeTournament.thirdPlaceGame;
             const tpAWin = (tp.winnerId && tp.teamA && tp.winnerId === tp.teamA.id);
@@ -1165,8 +1215,9 @@ function generateBracketTreeHTML() {
     return html;
 }
 
-// Gera o HTML da Tabela Classificativa e Lista de Jogos da Liga
+// Constrói e devolve o HTML da Tabela Classificativa + Calendário de Partidas da Liga
 function generateLeagueViewHTML(standings) {
+    // Linhas da tabela classificativa ordenadas do 1º ao último lugar
     let tableRows = '';
     for (let i = 0; i < standings.length; i++) {
         const row = standings[i];
@@ -1191,6 +1242,7 @@ function generateLeagueViewHTML(standings) {
         `;
     }
 
+    // Lista interativa de todos os jogos da liga com caixas de resultado
     let fixturesHTML = '';
     for (let m = 0; m < activeTournament.leagueMatches.length; m++) {
         const match = activeTournament.leagueMatches[m];
@@ -1246,12 +1298,14 @@ function generateLeagueViewHTML(standings) {
     `;
 }
 
-// Gera o HTML do Modo Multi-Fase (Grupos A e B + Playoff)
+// Constrói e devolve o HTML do Modo Multi-Fase 
 function generateMultistageViewHTML(standingsA, standingsB) {
+    // Função auxiliar para desenhar a classificação e os 6 jogos de um grupo específico
     function renderMiniGroupCard(title, groupKey, standings, matches) {
         let rows = '';
         for (let i = 0; i < standings.length; i++) {
             const r = standings[i];
+            // Destaca os 2 primeiros classificados que avançam para as Meias-Finais
             rows += `
                 <tr class="${i < 2 ? 'top-qualified' : ''}">
                     <td><span class="pos-badge ${i < 2 ? 'pos-1' : ''}">${i + 1}</span></td>
@@ -1311,10 +1365,11 @@ function generateMultistageViewHTML(standingsA, standingsB) {
     `;
 }
 
-/* ========================================================================
-   5. FUNÇÕES UTILITÁRIAS: SIMULAR RESULTADOS, LIMPAR E CARREGAR MODELOS
-   ======================================================================== */
+/* FUNÇÕES UTILITÁRIAS: SIMULAR RESULTADOS, LIMPAR E CARREGAR MODELOS */
+
+// Preenche aleatoriamente os resultados dos jogos ainda por disputar no torneio ativo
 function autoSimulateRemainingMatches() {
+    // Limita a pontuação aleatória a 0-2 em modo Sets ou 0-4 em modo Pontos/Golos
     const maxRandomScore = (activeTournament.scoreMode === 'sets') ? 3 : 5;
 
     if (activeTournament.boardType === 'knockout') {
@@ -1326,7 +1381,7 @@ function autoSimulateRemainingMatches() {
                     let sA = Math.floor(Math.random() * maxRandomScore);
                     let sB = Math.floor(Math.random() * maxRandomScore);
                     if (sA === sB) {
-                        sA += 1; // Garante um vencedor na eliminatória
+                        sA += 1; // Evita empates nas eliminatórias para garantir sempre um vencedor
                     }
                     match.scoreA = sA;
                     match.scoreB = sB;
@@ -1335,6 +1390,7 @@ function autoSimulateRemainingMatches() {
                 }
             }
         }
+        // Simula também a disputa do 3º/4º lugar quando ambas as equipas vencidas estiverem definidas
         if (activeTournament.thirdPlaceGame && activeTournament.thirdPlaceGame.teamA && activeTournament.thirdPlaceGame.teamB) {
             const tp = activeTournament.thirdPlaceGame;
             tp.scoreA = 2;
@@ -1350,6 +1406,7 @@ function autoSimulateRemainingMatches() {
             }
         }
     } else {
+        // Simula todos os jogos dos Grupos A e B e atualiza os apurados para as Meias-Finais
         const gData = activeTournament.groupsData;
         for (let i = 0; i < gData.groupAMatches.length; i++) {
             gData.groupAMatches[i].scoreHome = Math.floor(Math.random() * 4);
@@ -1365,6 +1422,7 @@ function autoSimulateRemainingMatches() {
     showToast("Resultados simulados automaticamente!", "⚡");
 }
 
+// Reinicia todos os resultados do torneio atual mantendo as mesmas equipas e formato
 function clearAllScores() {
     if (activeTournament.boardType === 'knockout') {
         buildKnockoutBracketStructure(activeTournament.participants);
@@ -1378,11 +1436,13 @@ function clearAllScores() {
     showToast("Todos os resultados foram limpos.", "🧹");
 }
 
+// Baralha novamente os participantes e gera um novo quadro com novos confrontos
 function shuffleActiveCompetition() {
     shuffleParticipantInputs();
     generateCompetitionFromForm(true);
 }
 
+// Preenche o formulário com um dos 3 modelos pré-configurados e gera o quadro
 function applyPresetOnTorneiosPage(presetName) {
     if (presetName === 'knockout8') {
         selectBoardType('knockout');
@@ -1410,8 +1470,8 @@ function applyPresetOnTorneiosPage(presetName) {
     }
 }
 
+// Carrega um modelo rápido: aplica diretamente se já estiver em torneios.html ou redireciona 
 function loadPresetTournament(presetName) {
-    // Se já estivermos na página de torneios, aplica diretamente; caso contrário redireciona com parâmetro
     if (document.getElementById('participantsEditorGrid')) {
         applyPresetOnTorneiosPage(presetName);
     } else {
@@ -1419,14 +1479,14 @@ function loadPresetTournament(presetName) {
     }
 }
 
-/* ========================================================================
-   6. DIRETÓRIO DE EQUIPAS & SIMULADOR DE PREÇOS / DESCONTOS / IDADE
-   (Cumpre os exemplos explícitos do PDF: Cálculo de preços, descontos e idade)
-   ======================================================================== */
+/* DIRETÓRIO DE EQUIPAS & SIMULADOR DE PREÇOS / DESCONTOS / IDADE (equipas.html) */
+
+// Desenha os cartões de todos os participantes do campeonato ativo na página equipas.html
 function renderRosterDirectory() {
     const container = document.getElementById('rosterDirectoryGrid');
     if (!container) return;
 
+    // Se ainda não houver torneio guardado, inicializa um conjunto padrão de 8 equipas
     ensureDefaultTournamentInitialized();
 
     container.innerHTML = '';
@@ -1448,8 +1508,9 @@ function renderRosterDirectory() {
     }
 }
 
+// Calcula orçamento de inscrição, aplica descontos acumuláveis, verifica escalão etário e sugere prémio final
 function calculateTournamentBudget() {
-    // Variáveis let e const com tipos Number e Boolean
+    // Leitura dos campos numéricos e checkboxes do simulador
     const captainAge = parseInt(document.getElementById('simCaptainAge').value, 10);
     const teamCount = parseInt(document.getElementById('simTeamCount').value, 10);
     const feePerTeam = parseFloat(document.getElementById('simFeePerTeam').value);
@@ -1459,13 +1520,13 @@ function calculateTournamentBudget() {
 
     const resultDiv = document.getElementById('simResultText');
 
-    // Estrutura if...else com operadores lógicos (||) e de comparação (<, >) para validar idade e valores
+    // Validação dos valores introduzidos
     if (isNaN(captainAge) || isNaN(teamCount) || isNaN(feePerTeam) || teamCount < 2) {
         resultDiv.innerHTML = `<span style="color:#f87171;">⚠️ Por favor, preencha valores numéricos válidos (mínimo 2 equipas).</span>`;
         return;
     }
 
-    // Verificação de idade (Exemplo PDF: Verificação da idade)
+    // Classificação do escalão etário do capitão com base na idade introduzida
     let ageStatusMessage = "";
     if (captainAge < 18) {
         ageStatusMessage = "⚠️ <strong>Escalão Sub-18 (Menor de Idade):</strong> Requer autorização do encarregado de educação.";
@@ -1475,27 +1536,29 @@ function calculateTournamentBudget() {
         ageStatusMessage = "🏅 <strong>Escalão Veteranos / Masters:</strong> Benefício de seguro desportivo incluído.";
     }
 
-    // Operadores aritméticos (*, +, -) para cálculo de preços e sistema de descontos
+    // Cálculo aritmético do total bruto e da percentagem total de descontos aplicáveis
     let grossTotal = teamCount * feePerTeam;
     let discountPercentage = 0;
 
     if (isStudent === true) {
-        discountPercentage = discountPercentage + 20;
+        discountPercentage = discountPercentage + 20; // -20% Estudante
     }
     if (isEarlyBird === true) {
-        discountPercentage = discountPercentage + 10;
+        discountPercentage = discountPercentage + 10; // -10% Inscrição Antecipada
     }
 
     const discountAmount = grossTotal * (discountPercentage / 100);
     let finalTotal = grossTotal - discountAmount;
 
+    // Soma taxa fixa de 25€ caso o utilizador inclua o Kit Árbitro & Bolas
     if (hasRefereePack === true) {
         finalTotal = finalTotal + 25;
     }
 
-    // Sugestão de Prize Pool (60% do valor recolhido para o 1º e 2º classificados)
+    // Calcula sugestão de prémio final correspondente a 60% do valor total angariado
     const suggestedPrizePool = (finalTotal * 0.60).toFixed(2);
 
+    // Apresenta o resumo detalhado dentro da caixa 
     resultDiv.innerHTML = `
         <div style="display:flex; flex-direction:column; gap:0.35rem;">
             <div>${ageStatusMessage}</div>
@@ -1513,9 +1576,9 @@ function calculateTournamentBudget() {
     showToast("Cálculo de inscrição e descontos efetuado!", "🧮");
 }
 
-/* ========================================================================
-   7. CONTADOR DE JOGO AO VIVO (PÁGINA MULTIMÉDIA) E VALIDAÇÃO DE FORMULÁRIO
-   ======================================================================== */
+/* CONTADOR AO VIVO (multimedia.html) E VALIDAÇÃO DE FORMULÁRIO (contactos.html)*/
+
+// Atualiza o marcador rápido de bancada (Casa/Fora) impedindo valores negativos
 function updateQuickScore(target, delta) {
     if (target === 'reset') {
         quickScoreHome = 0;
@@ -1532,7 +1595,9 @@ function updateQuickScore(target, delta) {
     if (awayEl) awayEl.textContent = quickScoreAway;
 }
 
+// Valida todos os campos do formulário de contactos
 function validateAndSubmitContactForm(event) {
+    // Impede o recarregamento padrão da página ao submeter o formulário
     event.preventDefault();
 
     const name = document.getElementById('contactName').value.trim();
@@ -1544,9 +1609,10 @@ function validateAndSubmitContactForm(event) {
     const interestChecks = document.querySelectorAll('input[name="contactInterest"]:checked');
     const profileRadio = document.querySelector('input[name="contactProfile"]:checked');
 
+    // Torna visível a caixa de feedback de erro ou sucesso
     feedbackBox.style.display = 'block';
 
-    // Estrutura if...else com operadores lógicos (&&, ||, !) e comparação
+    // Validação sequencial com mensagens de erro específicas para cada campo obrigatório
     if (name.length < 3) {
         feedbackBox.style.background = "rgba(239, 68, 68, 0.15)";
         feedbackBox.style.border = "1px solid #ef4444";
@@ -1578,7 +1644,7 @@ function validateAndSubmitContactForm(event) {
         feedbackBox.innerHTML = "❌ <strong>Erro de Validação:</strong> Deve aceitar o tratamento dos dados antes de submeter.";
         return;
     } else {
-        // Mensagem personalizada ao utilizador
+        // Todos os campos são válidos: constrói mensagem personalizada de confirmação
         const selectedInterests = Array.from(interestChecks).map(function (c) { return c.value; }).join(", ");
         const profileLabel = profileRadio ? profileRadio.value : "Utilizador";
 
@@ -1596,19 +1662,20 @@ function validateAndSubmitContactForm(event) {
     }
 }
 
-/* ========================================================================
-   INICIALIZAÇÃO AUTOMÁTICA QUANDO CADA PÁGINA CARREGA
-   ======================================================================== */
+/* INICIALIZAÇÃO AUTOMÁTICA QUANDO CADA PÁGINA TERMINA DE CARREGAR
+   Deteta quais os elementos presentes no DOM para executar apenas a lógica
+   da página atualmente aberta */
 window.onload = function () {
+    // Carrega primeiro o estado guardado no localStorage
     const hasSavedTournament = loadStateFromStorage();
 
-    // Página 1: Início — atualiza contador de torneios criados
+    // Página 1 (index.html): atualiza o contador de quadros/torneios criados
     const statElem = document.getElementById('statTotalCreated');
     if (statElem) {
         statElem.textContent = totalTournamentsCreated;
     }
 
-    // Página 2: Torneios — aplica preset via URL, restaura torneio guardado ou inicia padrão
+    // Página 2 (torneios.html): aplica modelo recebido via URL, restaura torneio guardado ou gera o padrão
     if (document.getElementById('participantsEditorGrid')) {
         const params = new URLSearchParams(window.location.search);
         const presetParam = params.get('preset');
@@ -1624,7 +1691,7 @@ window.onload = function () {
         }
     }
 
-    // Página 3: Equipas — mostra participantes do campeonato ativo
+    // Página 3 (equipas.html): preenche o diretório com os participantes do torneio ativo
     if (document.getElementById('rosterDirectoryGrid')) {
         renderRosterDirectory();
     }
